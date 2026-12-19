@@ -14,6 +14,10 @@
   .out{border:1px solid #ccc;border-radius:8px;padding:12px;margin:8px 0 14px;font-size:1.2rem;min-height:2em;white-space:pre-wrap}
   .lbl{font-weight:700;margin-top:14px} .note{color:#555;font-size:.92rem}
   button{font-size:1rem;padding:8px 14px;margin:4px 4px 4px 0}
+  .row{display:flex;align-items:center;justify-content:space-between;margin-top:14px}
+  .row .lbl{margin-top:0}
+  .copyBtn{font-size:.9rem;padding:5px 12px;border:1px solid #0b5e59;background:#fff;color:#0b5e59;border-radius:6px;cursor:pointer}
+  .copyBtn:active{background:#0b5e59;color:#fff}
 </style>
 </head>
 <body>
@@ -23,18 +27,22 @@
 <p class="note" id="installHint">ফোনে ইনস্টল করতে: ব্রাউজারের ⋮ মেনু → "Add to Home screen" / "Install app"। ইনস্টলের পর অফলাইনেও চলবে।</p>
 <textarea id="inp" placeholder="VUMI KILAN ASO?">VUMI KILAN ASO? AMI SILET VONE AISI.</textarea>
 <div>
+  <button class="copyBtn" onclick="copyText('inp',this)">লেখা কপি করুন</button>
+  <button class="copyBtn" onclick="clearInput()">মুছুন (Clear)</button>
+</div>
+<div>
   <button onclick="setSample('VUMI KILAN ASO? AMI SILET VONE AISI.')">MIS নমুনা</button>
   <button onclick="setSample('tumi kilɐn ɐsɔ?')">IPA নমুনা</button>
   <button onclick="setSample('তুমি কিলান আসো?')">বাংলা নমুনা</button>
   <button onclick="setSample('ꠔꠥꠝꠤ ꠇꠤꠟꠣꠘ ꠀꠌꠧ?')">নাগরি নমুনা</button>
 </div>
-<div class="lbl">MIS ল্যাটিন</div>
+<div class="row"><span class="lbl">MIS ল্যাটিন</span><button class="copyBtn" onclick="copyText('mis',this)">কপি</button></div>
 <div class="out" id="mis"></div>
-<div class="lbl">IPA উচ্চারণ</div>
+<div class="row"><span class="lbl">IPA উচ্চারণ</span><button class="copyBtn" onclick="copyText('ipa',this)">কপি</button></div>
 <div class="out" id="ipa"></div>
-<div class="lbl">বাংলা বর্ণমালায়</div>
+<div class="row"><span class="lbl">বাংলা বর্ণমালায়</span><button class="copyBtn" onclick="copyText('bn',this)">কপি</button></div>
 <div class="out" id="bn"></div>
-<div class="lbl">সিলেটি নাগরি বর্ণমালায়</div>
+<div class="row"><span class="lbl">সিলেটি নাগরি বর্ণমালায়</span><button class="copyBtn" onclick="copyText('ng',this)">কপি</button></div>
 <div class="out" id="ng"></div>
 <p class="note">নিয়ম: প্রতিটি MIS অক্ষরের নির্দিষ্ট IPA (V=/t/, W=/d/, X=/x/, Y=/ʃ/, Q=/ɽ/, Z=/ŋ/; শব্দের শুরুতে Q=/q/, Z=/ɐŋ/)। সব রূপান্তর MIS হয়ে যায় — MIS-ই মান রূপ। রূপান্তর ধ্বনিভিত্তিক, তাই প্রচলিত বানান (খুব, ঢাকা) থেকে আলাদা হতে পারে। নাগরির স্বরভেদ (tone) MIS-এ নেই বলে মিশে যায়। পূর্ণ নিয়ম ও কোড: <a href="https://github.com/saaty121/sylheti-mis">github.com/saaty121/sylheti-mis</a></p>
 <script>
@@ -214,6 +222,20 @@ function render(){
   document.getElementById("ng").textContent=misToNG(mis);
 }
 function setSample(s){document.getElementById("inp").value=s;render();}
+function clearInput(){const el=document.getElementById("inp");el.value="";render();el.focus();}
+async function copyText(id,btn){
+  const el=document.getElementById(id);
+  const text=(el.tagName==="TEXTAREA"?el.value:el.textContent)||"";
+  const old=btn.textContent;
+  try{await navigator.clipboard.writeText(text);}
+  catch(e){
+    const ta=document.createElement("textarea");ta.value=text;document.body.appendChild(ta);
+    ta.select();try{document.execCommand("copy");}catch(_){}
+    document.body.removeChild(ta);
+  }
+  btn.textContent="কপি হয়েছে ✓";
+  setTimeout(()=>{btn.textContent=old;},1400);
+}
 document.getElementById("inp").addEventListener("input",render);
 render();
 if("serviceWorker" in navigator){navigator.serviceWorker.register("sw.js").catch(()=>{});}
