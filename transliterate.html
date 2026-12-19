@@ -3,6 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0b5e59">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
 <title>MIS লিপ্যন্তর — ল্যাটিন ↔ IPA ↔ বাংলা ↔ নাগরি</title>
 <style>
   body{font-family:system-ui,"Noto Sans Bengali",sans-serif;max-width:760px;margin:24px auto;padding:0 16px;line-height:1.6}
@@ -15,6 +19,8 @@
 <body>
 <h1>MIS লিপ্যন্তর ব্যবস্থা</h1>
 <p>Modern International Sylheti (MIS) — মাহবুবুল আলম। যেকোনো একটিতে লিখুন — MIS ল্যাটিন, IPA, বাংলা বা সিলেটি নাগরি — বাকি তিনটি রূপ সঙ্গে সঙ্গে পাবেন।</p>
+<button id="installBtn" style="display:none;background:#0b5e59;color:#fff;border:0;border-radius:8px;padding:10px 16px;font-size:1rem">📲 অ্যাপ হিসেবে ইনস্টল করুন</button>
+<p class="note" id="installHint">ফোনে ইনস্টল করতে: ব্রাউজারের ⋮ মেনু → "Add to Home screen" / "Install app"। ইনস্টলের পর অফলাইনেও চলবে।</p>
 <textarea id="inp" placeholder="VUMI KILAN ASO?">VUMI KILAN ASO? AMI SILET VONE AISI.</textarea>
 <div>
   <button onclick="setSample('VUMI KILAN ASO? AMI SILET VONE AISI.')">MIS নমুনা</button>
@@ -188,6 +194,10 @@ function render(){
 function setSample(s){document.getElementById("inp").value=s;render();}
 document.getElementById("inp").addEventListener("input",render);
 render();
+if("serviceWorker" in navigator){navigator.serviceWorker.register("sw.js").catch(()=>{});}
+let deferredPrompt=null;
+window.addEventListener("beforeinstallprompt",(e)=>{e.preventDefault();deferredPrompt=e;document.getElementById("installBtn").style.display="inline-block";});
+document.getElementById("installBtn").addEventListener("click",async()=>{if(!deferredPrompt)return;deferredPrompt.prompt();await deferredPrompt.userChoice;deferredPrompt=null;document.getElementById("installBtn").style.display="none";});
 </script>
 </body>
 </html>
