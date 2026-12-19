@@ -75,6 +75,16 @@ def mis_word_to_bengali(word):
             i += 2
             continue
         if ch in VOWELS:
+            if two == "EO":  # Eo -> এয়ো (author's table, 2026-12-20)
+                out.append("এয়ো")
+                prev_ri = False
+                i += 2
+                continue
+            if word[i + 1:i + 3] == "EO":  # e.g. AEO -> আয়ো
+                out.append(INDEP[ch] + "য়ো")
+                prev_ri = False
+                i += 3
+                continue
             out.append(INDEP[ch])
             prev_ri = False
             i += 1
@@ -113,6 +123,16 @@ def mis_word_to_bengali(word):
             run_s = "".join(run)
             if run_s == "OEA":
                 out.append("য়া")  # Noea -> নয়া
+            elif run_s.endswith("EO") and len(run_s) >= 2:
+                # Eo -> য়ো after a vowel sign: Maeo -> মায়ো
+                head = run[:-2]
+                if head:
+                    out.append(SIGNS[head[0]])
+                    for v in head[1:]:
+                        out.append({"A": "য়া", "E": "য়"}.get(v, INDEP[v]))
+                else:
+                    out.append(SIGNS["E"])
+                out.append("য়ো")
             else:
                 out.append(SIGNS[run[0]])
                 for v in run[1:]:
@@ -167,10 +187,18 @@ def bengali_word_to_mis(word):
             elif i < n and word[i] != HASANT:
                 out.append("O")
             continue
+        if word[i:i + 4] == "এয়ো":  # এয়ো -> EO
+            out.append("EO")
+            i += 4
+            continue
         if two == "য়":  # য + nuqta (two codepoints)
             # য়া -> EA (নয়া NOEA), but A after I (ভাইয়া BAIA); য় -> E (জায় JAE)
+            # য়ো -> EO (মায়ো MAEO)
             if i + 2 < n and word[i + 2] == "া":
                 out.append("A" if out and out[-1].endswith("I") else "EA")
+                i += 3
+            elif i + 2 < n and word[i + 2] == "ো":
+                out.append("EO")
                 i += 3
             else:
                 out.append("E")
@@ -249,6 +277,8 @@ TESTS = [
     ("WAKA GUNO", "দাকা গুনো"),
     ("RIN", "ঋণ"),
     ("MRIVVU", "মৃত্যু"),
+    ("MAEO", "মায়ো"),
+    ("EO", "এয়ো"),
     ("JAE", "জায়"),
     ("NOEA", "নয়া"),
     ("BAIA", "ভাইয়া"),

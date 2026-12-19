@@ -79,7 +79,11 @@ function misWordBN(w){
   let out="",i=0,prevRi=false;const n=w.length;
   while(i<n){const ch=w[i],two=w.substr(i,2);
     if(two==="RI"&&(i===0||VOW.has(w[i-1]))){out+=(i===0?"ঋ":"ৃ");prevRi=true;i+=2;continue;}
-    if(VOW.has(ch)){out+=INDEP[ch];prevRi=false;i++;continue;}
+    if(VOW.has(ch)){
+      if(two==="EO"){out+="এয়ো";prevRi=false;i+=2;continue;}
+      if(w.substr(i+1,2)==="EO"){out+=INDEP[ch]+"য়ো";prevRi=false;i+=3;continue;}
+      out+=INDEP[ch];prevRi=false;i++;continue;
+    }
     if(ch==="Z"){out+=(i===0?"অং":"ং");prevRi=false;i++;continue;}
     let base,step=1;
     if(SPECIAL_CONS[two]){base=SPECIAL_CONS[two];step=2;}
@@ -90,7 +94,14 @@ function misWordBN(w){
     out+=base;prevRi=false;let j=i+step;let run=[];
     while(j<n&&VOW.has(w[j])){run.push(w[j]);j++;}
     if(run.length){
-      if(run.join("")==="OEA")out+="য়া";
+      const runS=run.join("");
+      if(runS==="OEA")out+="য়া";
+      else if(runS.endsWith("EO")&&runS.length>=2){
+        const head=run.slice(0,-2);
+        if(head.length){out+=SIGNS[head[0]];for(const v of head.slice(1))out+=({A:"য়া",E:"য়"})[v]||INDEP[v];}
+        else out+=SIGNS.E;
+        out+="য়ো";
+      }
       else{out+=SIGNS[run[0]];for(const v of run.slice(1))out+=({A:"য়া",E:"য়"})[v]||INDEP[v];}
       i=j;
     }else{if(j<n)out+="্";i=j;}
@@ -111,8 +122,10 @@ function bnWordMIS(w){
       if(i<n&&BN_SIGNS[w[i]]){out+=BN_SIGNS[w[i]];i++;}
       else if(i<n&&w[i]!=="্")out+="O";
       continue;}
+    if(w.substr(i,4)==="এয়ো"){out+="EO";i+=4;continue;}
     if(two==="য়"){
       if(w[i+2]==="া"){out+=(out.endsWith("I")?"A":"EA");i+=3;}
+      else if(w[i+2]==="ো"){out+="EO";i+=3;}
       else{out+="E";i+=2;}
       continue;}
     if(ch==="ঁ"){out+="N";i++;continue;}
