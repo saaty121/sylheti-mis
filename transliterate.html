@@ -51,6 +51,7 @@
   <span class="note" id="ttsStatus"></span>
 </div>
 <p class="note">কণ্ঠ: Meta MMS-TTS সিলেটি মডেল (<a href="https://huggingface.co/facebook/mms-tts-syl">facebook/mms-tts-syl</a>), লাইসেন্স <a href="https://creativecommons.org/licenses/by-nc/4.0/">CC BY-NC 4.0</a> — অবাণিজ্যিক ব্যবহারের জন্য। প্রথমবার শুনতে মডেলটি ডাউনলোড হবে (কিছুটা সময় লাগতে পারে), এরপর ব্রাউজারেই অডিও তৈরি হবে। উচ্চারণ MIS নিয়ম (ব্যতিক্রমসহ) অনুযায়ী অক্ষরে অক্ষরে রূপান্তরিত লেখা থেকে তৈরি হয়।</p>
+<p class="note">ভয়েস টাইপিং: Meta MMS সিলেটি শোনার মডেল (facebook/mms-1b-all, syl), লাইসেন্স CC BY-NC 4.0 — অবাণিজ্যিক ব্যবহারের জন্য। শোনা লেখা MIS নিয়মে রূপান্তরিত হয়ে বাক্সে বসে।</p>
 <p class="note">নিয়ম: প্রতিটি MIS অক্ষরের নির্দিষ্ট IPA (V=/t/, W=/d/, X=/x/, Y=/ʃ/, Q=/ɽ/, Z=/ŋ/; শব্দের শুরুতে Q=/q/, Z=/ɐŋ/)। সব রূপান্তর MIS হয়ে যায় — MIS-ই মান রূপ। রূপান্তর ধ্বনিভিত্তিক, তাই প্রচলিত বানান (খুব, ঢাকা) থেকে আলাদা হতে পারে। নাগরির স্বরভেদ (tone) MIS-এ নেই বলে মিশে যায়। পূর্ণ নিয়ম ও কোড: <a href="https://github.com/saaty121/sylheti-mis">github.com/saaty121/sylheti-mis</a></p>
 <script>
 const VOW=new Set("AEIOU");
@@ -232,15 +233,42 @@ function setSample(s){document.getElementById("inp").value=s;render();}
 // --- Sylheti TTS (Meta MMS-TTS, CC BY-NC 4.0) via transformers.js ---
 let ttsPipe=null,lastWavUrl=null;
 function setStatus(t){document.getElementById("ttsStatus").textContent=t;}
-async function loadTTS(){
-  if(ttsPipe)return ttsPipe;
-  setStatus("কণ্ঠের মডেল লোড হচ্ছে… (প্রথমবার কিছুটা সময় লাগতে পারে)");
-  const {pipeline,env}=await import("https://cdn.jsdelivr.net/npm/@huggingface/transformers@3.5.2/dist/transformers.min.js");
-  env.allowLocalModels=false;
-  ttsPipe=await pipeline("text-to-speech","mahbubslt/mms-tts-syl-onnx",{dtype:"fp16"});
-  setStatus("মডেল তৈরি।");
-  return ttsPipe;
+let ttsLoading=null;
+const ttsCache=new Map(); // romanText -> {url, wav}
+function loadTTS(){
+  if(ttsPipe)return Promise.resolve(ttsPipe);
+  if(ttsLoading)return ttsLoading;
+  ttsLoading=(async()=>{
+    const {pipeline,env}=await import("https://cdn.jsdelivr.net/npm/@huggingface/transformers@3.5.2/dist/transformers.min.js");
+    env.allowLocalModels=false;
+    const progress=p=>{
+      if(p&&p.status==="progress"&&p.total){
+        setStatus("কণ্ঠের মডেল ডাউনলোড হচ্ছে… "+Math.round(100*p.loaded/p.total)+"% (শুধু প্রথমবার)");
+      }else if(p&&p.status==="ready")setStatus("মডেল তৈরি।");
+    };
+    let lastErr=null;
+    // Fast path: WebGPU + fp16. Fallback: WASM + int8 (q8).
+    if(navigator.gpu){
+      try{
+        ttsPipe=await pipeline("text-to-speech","mahbubslt/mms-tts-syl-onnx",{dtype:"fp16",device:"webgpu",progress_callback:progress});
+      }catch(e){lastErr=e;ttsPipe=null;}
+    }
+    if(!ttsPipe){
+      ttsPipe=await pipeline("text-to-speech","mahbubslt/mms-tts-syl-onnx",{dtype:"q8",progress_callback:progress});
+    }
+    // Warm up kernels so the first real synthesis is fast.
+    try{await ttsPipe("a");}catch(e){}
+    setStatus("মডেল তৈরি।");
+    return ttsPipe;
+  })();
+  return ttsLoading;
 }
+// Preload the voice model in the background so the first tap is fast.
+window.addEventListener("load",()=>{
+  const conn=navigator.connection;
+  if(conn&&conn.saveData)return;
+  setTimeout(()=>{loadTTS().catch(()=>{});},1200);
+});
 function floatToWav(samples,sampleRate){
   const n=samples.length,buf=new ArrayBuffer(44+n*2),v=new DataView(buf);
   const ws=(o,s)=>{for(let i=0;i<s.length;i++)v.setUint8(o+i,s.charCodeAt(i));};
@@ -264,15 +292,42 @@ async function speakBox(btn){
   const romanText=misToRoman(misText);
   const old=btn.textContent;btn.textContent="তৈরি হচ্ছে…";btn.disabled=true;
   try{
+    const cached=ttsCache.get(romanText);
+    if(cached){
+      lastWavUrl=cached.url;
+      document.getElementById("dlBtn").style.display="";
+      const audio=new Audio(cached.url);
+      await audio.play();
+      setStatus("বাজছে।");
+      return;
+    }
     const pipe=await loadTTS();
     setStatus("অডিও তৈরি হচ্ছে…");
-    const out=await pipe(romanText);
-    const wav=floatToWav(out.audio,out.sampling_rate);
-    if(lastWavUrl)URL.revokeObjectURL(lastWavUrl);
+    // Synthesize sentence by sentence; play the first as soon as it is ready.
+    const chunks=romanText.match(/[^.?!।]+[.?!।]?/g).map(s=>s.trim()).filter(Boolean);
+    const parts=[];let sampleRate=16000;let playQueue=Promise.resolve();let started=false;
+    for(const chunk of chunks){
+      const out=await pipe(chunk);
+      sampleRate=out.sampling_rate;
+      parts.push(out.audio);
+      const url=URL.createObjectURL(floatToWav(out.audio,out.sampling_rate));
+      playQueue=playQueue.then(()=>new Promise(res=>{
+        const a=new Audio(url);
+        if(!started){started=true;setStatus("বাজছে।");}
+        a.onended=()=>{URL.revokeObjectURL(url);res();};
+        a.onerror=()=>res();
+        a.play().catch(()=>res());
+      }));
+    }
+    // Combined WAV for download + cache.
+    const total=parts.reduce((n,p)=>n+p.length,0);
+    const merged=new Float32Array(total);let off=0;
+    for(const p of parts){merged.set(p,off);off+=p.length;}
+    const wav=floatToWav(merged,sampleRate);
     lastWavUrl=URL.createObjectURL(wav);
+    ttsCache.set(romanText,{url:lastWavUrl,wav});
     document.getElementById("dlBtn").style.display="";
-    const audio=new Audio(lastWavUrl);
-    await audio.play();
+    await playQueue;
     setStatus("বাজছে।");
   }catch(e){
     setStatus("অডিও তৈরি হয়নি: "+(e&&e.message?e.message:e));
@@ -287,10 +342,10 @@ let asrPipe=null,mediaRec=null,recChunks=[],recStream=null;
 function setAsrStatus(t){document.getElementById("asrStatus").textContent=t;}
 async function loadASR(){
   if(asrPipe)return asrPipe;
-  setAsrStatus("শোনার মডেল লোড হচ্ছে… (প্রথমবার কিছুটা সময় লাগতে পারে)");
+  setAsrStatus("শোনার মডেল লোড হচ্ছে… (প্রথমবার প্রায় ১ GB ডাউনলোড হবে — Wi-Fi-তে ভালো; এরপর ব্রাউজারে ক্যাশ থাকবে)");
   const {pipeline,env}=await import("https://cdn.jsdelivr.net/npm/@huggingface/transformers@3.5.2/dist/transformers.min.js");
   env.allowLocalModels=false;
-  asrPipe=await pipeline("automatic-speech-recognition","mahbubslt/mms-asr-syl-onnx",{dtype:"fp16"});
+  asrPipe=await pipeline("automatic-speech-recognition","mahbubslt/mms-asr-syl-onnx",{dtype:"q8"});
   setAsrStatus("শোনার মডেল তৈরি।");
   return asrPipe;
 }
@@ -299,7 +354,7 @@ function romanWordMIS(w){
   w=w.toLowerCase();let out="",i=0;
   if(w.startsWith("ang")){out+="Z";i=3;}
   const two={kh:"X",sh:"Y",ch:"C",ng:"Z"};
-  const one={a:"A",b:"B",c:"C",d:"W",e:"E",f:"F",g:"G",h:"H",i:"I",j:"J",k:"K",l:"L",m:"M",n:"N",o:"O",p:"P",r:"R",s:"S",t:"V",u:"U",y:"Y","ḍ":"D","ṭ":"T","ṛ":"Q","ḳ":"Q"};
+  const one={a:"A",b:"B",c:"C",d:"W",e:"E",f:"F",g:"G",h:"H",i:"I",j:"J",k:"K",l:"L",m:"M",n:"N",o:"O",p:"P",r:"R",s:"S",t:"V",u:"U",y:"Y",z:"J","ḍ":"D","ṭ":"T","ṛ":"Q","ḳ":"X"};
   while(i<w.length){
     const t=w.substr(i,2);
     if(two[t]){out+=two[t];i+=2;}
@@ -309,6 +364,30 @@ function romanWordMIS(w){
   return out;
 }
 function romanToMIS(t){return t.replace(/[A-Za-zḍṭṛḳʼ']+/g,m=>romanWordMIS(m));}
+// ASR output repair: the MMS recognizer sometimes splits/merges words
+// (e.g. "kila n", "kila naso", "kilanaso"). A small lexicon built from the
+// MIS prompt corpus fixes boundaries; unknown words fall back to letter rules.
+const ASR_LEXICON={"abaoa": "ABAOA", "abar": "ABAR", "abbu": "ABBU", "age": "AGE", "ai": "AI", "aij": "AIJ", "aimu": "AIMU", "aise": "AISE", "aisi": "AISI", "aiso": "AISO", "akase": "AKASE", "amar": "AMAR", "ami": "AMI", "ammu": "AMMU", "angan": "AZAN", "angti": "ZTI", "angṭi": "ZTI", "ani": "ANI", "ano": "ANO", "apel": "APEL", "apu": "APU", "ar": "AR", "ase": "ASE", "asi": "ASI", "asif": "ASIF", "aso": "ASO", "aste": "ASVE", "at": "AV", "ataro": "ATARO", "ate": "AVE", "atia": "AVIA", "atta": "AVVA", "aṭaro": "ATARO", "baba": "BABA", "bai": "BAI", "baia": "BAIA", "baire": "BAIRE", "bajar": "BAJAR", "bajare": "BAJARE", "bajarer": "BAJARER", "baje": "BAJE", "bala": "BALA", "bam": "BAM", "banai": "BANAI", "banaise": "BANAISE", "bangla": "BAZLA", "bari": "BARI", "baro": "BARO", "bat": "BAV", "batas": "BAVAS", "besi": "BESI", "beso": "BESO", "beta": "BEVA", "bikale": "BIKALE", "bis": "BIS", "boi": "BOI", "boin": "BOIN", "boisi": "BOISI", "bondo": "BONWO", "bondu": "BONWU", "bondur": "BONWUR", "bonḍo": "BONDO", "bora": "BORA", "boro": "BORO", "boṛo": "BOQO", "brishti": "BRIYTI", "brishṭi": "BRIYTI", "bristi": "BRISVI", "buje": "BUJE", "buji": "BUJI", "bujo": "BUJO", "bujram": "BUJRAM", "buk": "BUK", "dada": "WAWA", "dadi": "WADI", "dako": "DAKO", "daktar": "DAKVAR", "daktarer": "DAKVARER", "dam": "WAM", "dan": "DAN", "daḍa": "WADA", "daḍi": "WADI", "dei": "WEI", "deka": "WEKA", "dekha": "WEXA", "dekhe": "WEXE", "dekhia": "WEXIA", "dekhte": "WEXVE", "deki": "WEKI", "dekte": "WEKVE", "deo": "WEO", "deḳa": "WEXA", "deḳe": "WEXE", "deḳia": "WEXIA", "deḳte": "WEXVE", "di": "WI", "dike": "WIKE", "dilam": "WILAM", "dine": "WINE", "dorja": "WORJA", "dorjar": "WORJAR", "dos": "WOS", "dui": "WUI", "duia": "WUIA", "duita": "WUIVA", "dukan": "WUKAN", "duko": "WUKO", "duo": "WUO", "dupure": "WUPURE", "dure": "WURE", "egaro": "EGARO", "ekh": "EX", "ekhane": "EXANE", "ekhon": "EXON", "ekhso": "EXSO", "ekhta": "EXVA", "eḳ": "EX", "eḳane": "EXANE", "eḳon": "EXON", "eḳso": "EXSO", "eḳta": "EXVA", "fai": "FAI", "faiba": "FAIBA", "fani": "FANI", "fas": "FAS", "fasjon": "FASJON", "fassta": "FASSVA", "fata": "FAVA", "fonro": "FONRO", "fora": "FORA", "fore": "FORE", "fori": "FORI", "foria": "FORIA", "forle": "FORLE", "formu": "FORMU", "foro": "FORO", "forram": "FORRAM", "ful": "FUL", "fuler": "FULER", "furi": "FURI", "gari": "GARI", "gas": "GAS", "gaser": "GASER", "gele": "GELE", "gese": "GESE", "gor": "GOR", "gore": "GORE", "gorom": "GOROM", "goror": "GOROR", "gotokal": "GOVOKAL", "gumai": "GUMAI", "gumanir": "GUMANIR", "gumao": "GUMAO", "guno": "GUNO", "habib": "HABIB", "hadis": "HAWIS", "hafij": "HAFIJ", "haflongg": "HAFLOZG", "hasan": "HASAN", "hosen": "HOSEN", "iskhul": "ISXUL", "iskhule": "ISXULE", "isḳul": "ISXUL", "isḳule": "ISXULE", "ita": "IVA", "itar": "IVAR", "jai": "JAI", "jaiba": "JAIBA", "jaimu": "JAIMU", "jairam": "JAIRAM", "jal": "JAL", "jao": "JAO", "jega": "JEGA", "jegat": "JEGAV", "jor": "JOR", "jore": "JORE", "kail": "KAIL", "kap": "KAP", "kase": "KASE", "keji": "KEJI", "keu": "KEU", "keur": "KEUR", "khabar": "XABAR", "khai": "XAI", "khaia": "XAIA", "khaiba": "XAIBA", "khaimu": "XAIMU", "khaiso": "XAISO", "kham": "XAM", "khame": "XAME", "khao": "XAO", "kharap": "XARAP", "khela": "XELA", "khene": "XENE", "khoi": "XOI", "khon": "XON", "khonta": "XONVA", "khore": "XORE", "khorer": "XORER", "khori": "XORI", "khorimu": "XORIMU", "khorio": "XORIO", "khorle": "XORLE", "khoro": "XORO", "khorram": "XORRAM", "khulo": "XULO", "kilan": "KILAN", "kinba": "KINBA", "kini": "KINI", "kinia": "KINIA", "kinlam": "KINLAM", "kinle": "KINLE", "kinmu": "KINMU", "kita": "KIVA", "klanto": "KLANVO", "koi": "KOI", "koila": "KOILA", "koilam": "KOILAM", "koimu": "KOIMU", "koio": "KOIO", "koise": "KOISE", "koita": "KOIVA", "kolom": "KOLOM", "kom": "KOM", "kota": "KOVA", "kota:": "KOVA:", "koto": "KOVO", "kou": "KOU", "kub": "KUB", "kushi": "KUYI", "kusi": "KUSI", "lagbo": "LAGBO", "lage": "LAGE", "laglo": "LAGLO", "lagse": "LAGSE", "leko": "LEKO", "lo": "LO", "lobon": "LOBON", "loge": "LOGE", "loia": "LOIA", "loise": "LOISE", "lomba": "LOMBA", "ma": "MA", "mahbub": "MAHBUB", "manus": "MANUS", "mas": "MAS", "maser": "MASER", "mata": "MAVA", "meg": "MEG", "milai": "MILAI", "mile": "MILE", "minit": "MINIT", "miniṭ": "MINIT", "moja": "MOJA", "mone": "MONE", "moris": "MORIS", "mosjid": "MOSJID", "mosjiḍ": "MOSJID", "muk": "MUK", "na": "NA", "nai": "NAI", "nam": "NAM", "ni": "NI", "nobboi": "NOBBOI", "nodi": "NOWI", "nodir": "NOWIR", "nodit": "NOWIV", "noi": "NOI", "nouka": "NOUKA", "noḍi": "NODI", "o": "O", "oi": "OI", "oiba": "OIBA", "oibo": "OIBO", "oile": "OILE", "oise": "OISE", "oisi": "OISI", "oisil": "OISIL", "ongko": "OZKO", "osud": "OSUW", "osuḍ": "OSUD", "poribar": "PORIBAR", "poribarer": "PORIBARER", "raem": "QAEM", "rag": "RAG", "raite": "RAIVE", "rande": "RANWE", "rasta": "RASVA", "rastar": "RASVAR", "rod": "ROW", "roj": "ROJ", "rong": "ROZ", "rongin": "ROZIN", "roḍ": "ROD", "ruran": "QURAN", "ruraner": "QURANER", "ruti": "RUVI", "sa": "SA", "sabji": "SABJI", "sabjir": "SABJIR", "sait": "SAIV", "san": "SAN", "sar": "SAR", "sat": "SAV", "sele": "SELE", "sele-furi": "SELE-FURI", "ses": "SES", "shesh": "YEY", "shiko": "YIKO", "shikram": "YIKRAM", "shunram": "YUNRAM", "silet": "SILET", "sileti": "SILETI", "sileṭ": "SILET", "sileṭi": "SILETI", "sini": "SINI", "sobai": "SOBAI", "soi": "SOI", "soja": "SOJA", "sok": "SOK", "sokal": "SOKAL", "sokale": "SOKALE", "sollis": "SOLLIS", "somoi": "SOMOI", "soril": "SORIL", "sosta": "SOSVA", "sotro": "SOVRO", "sottur": "SOVVUR", "soudo": "SOUWO", "sullo": "SULLO", "sundor": "SUNWOR", "sunram": "SUNRAM", "sunḍor": "SUNDOR", "tage": "VAGE", "tai": "VAI", "taka": "VAKA", "takba": "VAKBA", "taki": "VAKI", "takio": "VAKIO", "takle": "VAKLE", "takmu": "VAKMU", "tako": "VAKO", "tanda": "TANDA", "tara": "VARA", "tare": "VARE", "tatari": "VAVARI", "tekha": "VEXA", "tero": "VERO", "teḳa": "VEXA", "tin": "VIN", "tone": "VONE", "tris": "VRIS", "tumar": "VUMAR", "tumare": "VUMARE", "tumi": "VUMI", "ubao": "UBAO", "unnis": "UNNIS", "utao": "UVAO", "uti": "UVI", "utle": "UTLE", "utlo": "UTLO", "utmu": "UVMU", "uṭle": "UTLE", "uṭlo": "UTLO", "ḍako": "DAKO", "ḍaktar": "DAKVAR", "ḍaktarer": "DAKVARER", "ḍam": "DAM", "ḍan": "DAN", "ḍaḍa": "DADA", "ḍeka": "DEKA", "ḍeki": "DEKI", "ḍekte": "DEKVE", "ḍeo": "DEO", "ḍi": "DI", "ḍike": "DIKE", "ḍilam": "DILAM", "ḍorja": "DORJA", "ḍos": "DOS", "ḍui": "DUI", "ḍuita": "DUIVA", "ḍuko": "DUKO", "ḍuo": "DUO", "ḍupure": "DUPURE", "ḍure": "DURE", "ḳabar": "XABAR", "ḳai": "XAI", "ḳaia": "XAIA", "ḳaiba": "XAIBA", "ḳaimu": "XAIMU", "ḳaiso": "XAISO", "ḳam": "XAM", "ḳame": "XAME", "ḳao": "XAO", "ḳarap": "XARAP", "ḳela": "XELA", "ḳene": "XENE", "ḳoi": "XOI", "ḳon": "XON", "ḳonta": "XONVA", "ḳore": "XORE", "ḳorer": "XORER", "ḳori": "XORI", "ḳorimu": "XORIMU", "ḳorio": "XORIO", "ḳorle": "XORLE", "ḳoro": "XORO", "ḳorram": "XORRAM", "ḳulo": "XULO", "ṛaem": "QAEM", "ṛuran": "QURAN", "ṛuraner": "QURANER", "ṭaka": "TAKA", "ṭanḍa": "TANDA"};
+function repairRoman(t){
+  let toks=t.toLowerCase().replace(/[.?!,]/g," ").split(/\s+/).filter(Boolean);
+  const merged=[];
+  for(const tok of toks){ if(tok.length===1&&merged.length) merged[merged.length-1]+=tok; else merged.push(tok); }
+  toks=merged;
+  const out=[];
+  for(const tok of toks){
+    if(ASR_LEXICON[tok]){out.push({roman:tok,mis:ASR_LEXICON[tok]});continue;}
+    if(out.length&&tok.length>1){
+      const cand=out[out.length-1].roman+tok[0], rest=tok.slice(1);
+      if(ASR_LEXICON[cand]&&ASR_LEXICON[rest]){out[out.length-1]={roman:cand,mis:ASR_LEXICON[cand]};out.push({roman:rest,mis:ASR_LEXICON[rest]});continue;}
+    }
+    let split=null;
+    for(let k=2;k<tok.length-1;k++){const a=tok.slice(0,k),b=tok.slice(k);if(ASR_LEXICON[a]&&ASR_LEXICON[b]){split=[a,b];break;}}
+    if(split){out.push({roman:split[0],mis:ASR_LEXICON[split[0]]});out.push({roman:split[1],mis:ASR_LEXICON[split[1]]});continue;}
+    out.push({roman:tok,mis:romanWordMIS(tok)});
+  }
+  return out.map(o=>o.mis).join(" ");
+}
+
 async function toggleMic(btn){
   if(mediaRec&&mediaRec.state==="recording"){mediaRec.stop();return;}
   try{
@@ -329,7 +408,7 @@ async function toggleMic(btn){
       const samples=audioBuf.getChannelData(0);
       const pipe=await loadASR();
       const out=await pipe(samples);
-      const mis=romanToMIS((out.text||"").trim());
+      const mis=repairRoman((out.text||"").trim());
       if(mis){
         const el=document.getElementById("inp");
         el.value=(el.value?el.value.replace(/\s+$/,"")+" ":"")+mis;
