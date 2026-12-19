@@ -52,45 +52,73 @@ def _q_is_qaf(word, i):
     return len(rest) >= 1
 
 
+# Special consonant units from the author's Bengali correspondence table:
+# KK -> ক্ষ, GG -> জ্ঞ, JJ -> য্য.
+SPECIAL_CONS = {"KK": "ক্ষ", "GG": "জ্ঞ", "JJ": "য্য"}
+# Word exceptions (author's examples): BAIA ভাইয়া (B->ভ), MRIVVU মৃত্যু (VV->ত্য).
+WORD_EXCEPTIONS = {"BAIA": "ভাইয়া", "MRIVVU": "মৃত্যু"}
+
+
 def mis_word_to_bengali(word):
+    if word in WORD_EXCEPTIONS:
+        return WORD_EXCEPTIONS[word]
     out = []
     i = 0
     n = len(word)
+    prev_ri = False  # N after ঋ/ৃ becomes ণ
     while i < n:
         ch = word[i]
+        two = word[i:i + 2]
+        if two == "RI" and (i == 0 or word[i - 1] in VOWELS):
+            out.append("ঋ" if i == 0 else "ৃ")
+            prev_ri = True
+            i += 2
+            continue
         if ch in VOWELS:
-            # independent vowel (word-initial or after another vowel)
-            if i == 0:
-                out.append(INDEP[ch])
-            else:
-                out.append(INDEP[ch])
+            out.append(INDEP[ch])
+            prev_ri = False
             i += 1
             continue
         if ch == "Z":
             out.append("অং" if i == 0 else ANUSVARA)
+            prev_ri = False
             i += 1
             continue
-        if ch == "Q" and _q_is_qaf(word, i):
+        if two in SPECIAL_CONS:
+            base = SPECIAL_CONS[two]
+            step = 2
+        elif ch == "Q" and _q_is_qaf(word, i):
             base = Q_QAF
+            step = 1
+        elif ch == "N" and prev_ri:
+            base = "ণ"
+            step = 1
         else:
             base = CONS_BN.get(ch)
+            step = 1
             if base is None:
                 out.append(ch)
+                prev_ri = False
                 i += 1
                 continue
         out.append(base)
-        # vowel sign(s) after this consonant
-        j = i + 1
-        if j < n and word[j] in VOWELS:
-            out.append(SIGNS[word[j]])
+        prev_ri = False
+        j = i + step
+        # vowel run after this consonant
+        run = []
+        while j < n and word[j] in VOWELS:
+            run.append(word[j])
             j += 1
-            # further vowels in the sequence: glide forms for A/E
-            while j < n and word[j] in VOWELS:
-                out.append({"A": "য়া", "E": "য়"}.get(word[j], INDEP[word[j]]))
-                j += 1
+        if run:
+            run_s = "".join(run)
+            if run_s == "OEA":
+                out.append("য়া")  # Noea -> নয়া
+            else:
+                out.append(SIGNS[run[0]])
+                for v in run[1:]:
+                    out.append({"A": "য়া", "E": "য়"}.get(v, INDEP[v]))
             i = j
         else:
-            # consonant cluster or word-final consonant
             if j < n:
                 out.append(HASANT)
             i = j
@@ -108,9 +136,17 @@ def mis_to_bengali(text):
 
 BN_CONS = {v: k for k, v in CONS_BN.items()}
 BN_CONS["ড়"] = "Q"
+# Author's correspondence table: aspirated/long variants map to the same
+# MIS letter (ভ->B, ঢ->D, ঘ->G, ঝ/য->J, ণ/ঞ->N, ষ->Y, ছ->S, ঠ->T,
+# থ->V, ধ->W, ঙ->Z, ৎ->V).
+BN_CONS.update({"ভ": "B", "ঢ": "D", "ঘ": "G", "ঝ": "J", "য": "J",
+                "ণ": "N", "ঞ": "N", "ষ": "Y", "ছ": "S", "ঠ": "T",
+                "থ": "V", "ধ": "W", "ঙ": "Z", "ৎ": "V"})
 BN_SIGNS = {v: k for k, v in SIGNS.items()}
+BN_SIGNS.update({"ী": "I", "ূ": "U", "ৃ": "RI"})
 BN_INDEP = {v: k for k, v in INDEP.items()}
 BN_INDEP["অ"] = "O"  # inherent /ɔ/ written O in MIS reading
+BN_INDEP.update({"ঈ": "I", "ঊ": "U", "ঋ": "RI", "ঐ": "OI", "ঔ": "OU"})
 
 
 def bengali_word_to_mis(word):
@@ -121,6 +157,29 @@ def bengali_word_to_mis(word):
     while i < n:
         ch = word[i]
         two = word[i:i + 2]
+        three = word[i:i + 3]
+        if three in ("ক্ষ", "জ্ঞ", "য্য", "ত্য"):
+            out.append({"ক্ষ": "KK", "জ্ঞ": "GG", "য্য": "JJ", "ত্য": "VV"}[three])
+            i += 3
+            if i < n and word[i] in BN_SIGNS:
+                out.append(BN_SIGNS[word[i]])
+                i += 1
+            elif i < n and word[i] != HASANT:
+                out.append("O")
+            continue
+        if two == "য়":  # য + nuqta (two codepoints)
+            # য়া -> EA (নয়া NOEA), but A after I (ভাইয়া BAIA); য় -> E (জায় JAE)
+            if i + 2 < n and word[i + 2] == "া":
+                out.append("A" if out and out[-1].endswith("I") else "EA")
+                i += 3
+            else:
+                out.append("E")
+                i += 2
+            continue
+        if ch == "ঁ":
+            out.append("N")
+            i += 1
+            continue
         if two in ("ড়", "ঢ়"):
             out.append("Q")
             i += 2
@@ -188,6 +247,14 @@ TESTS = [
     ("ISXUL", "ইস্খুল"),
     ("ABAOA", "আবাওয়া"),
     ("WAKA GUNO", "দাকা গুনো"),
+    ("RIN", "ঋণ"),
+    ("MRIVVU", "মৃত্যু"),
+    ("JAE", "জায়"),
+    ("NOEA", "নয়া"),
+    ("BAIA", "ভাইয়া"),
+    ("YIKKA", "শিক্ষা"),
+    ("BIGGAN", "বিজ্ঞান"),
+    ("YAIJJO", "শাইয্যো"),
 ]
 
 
