@@ -42,13 +42,16 @@ Haflozg=/hɐflɔŋɡ/ · bajaror=/bɐdʒɐɾɔɾ/ · boqo=/bɔɽɔ/ · cotpotir=
 
 ## Transliteration system
 
-Convert MIS Latin to Bengali script and Sylheti Nagri, and back:
+Convert between MIS Latin, IPA, Bengali script, and Sylheti Nagri — every direction passes through MIS, the reference form:
 
-- **Live demo:** https://saaty121.github.io/sylheti-mis/transliterate.html — type MIS Latin and get Bengali + Nagri instantly (Bengali input gives MIS).
+- **Live demo:** https://saaty121.github.io/sylheti-mis/transliterate.html — type in any one of MIS Latin, IPA, Bengali, or Nagri and get the other three instantly.
+- `python3 mis_ipa.py "VUMI KILAN ASO?"` → tumi kilɐn ɐsɔ? (MIS → IPA)
+- `python3 mis_ipa.py --to-mis "/tumi kilɐn ɐsɔ/"` → VUMI KILAN ASO? (IPA → MIS)
 - `python3 mis_bengali.py "VUMI KILAN ASO?"` → তুমি কিলান আসো? (MIS → Bengali, exact)
 - `python3 mis_bengali.py --to-mis "তুমি কিলান আসো?"` → VUMI KILAN ASO? (Bengali → MIS, best effort)
 - `python3 nagri_to_mis.py --reverse "VUMI KILAN ASO?"` → ꠔꠥꠝꠤ ꠇꠤꠟꠣꠘ ꠀꠌꠧ? (MIS → Nagri)
 - `python3 nagri_to_mis.py "ꠔꠥꠝꠤ ꠇꠤꠟꠣꠘ ꠀꠌꠧ?"` → VUMI KILAN ASO? (Nagri → MIS)
+- Hub functions in mis_ipa.py: bengali_to_ipa, ipa_to_bengali, nagri_to_ipa, ipa_to_nagri, bengali_to_nagri, nagri_to_bengali.
 
 Conversion is phonetic (letter-by-letter per MIS), so output can differ from conventional spellings (e.g. KUB → কুব, not খুব). Nagri tone pairs merge in MIS (no tone marks).
 
