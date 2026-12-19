@@ -40,6 +40,18 @@ Haflozg=/hɐflɔŋɡ/ · bajaror=/bɐdʒɐɾɔɾ/ · boqo=/bɔɽɔ/ · cotpotir=
 - `nagri_to_mis.py` — bidirectional Sylheti Nagri ↔ MIS converter (53/53 unit tests; 99.5% rule coverage on three pilot Wikipedia articles).
 - `CONVERSION-TABLE.md` — full Nagri→IPA→MIS conversion table, rules, decision log, and Wikimedia Language Converter mapping (syl-sylo / syl-latn).
 
+## Transliteration system
+
+Convert MIS Latin to Bengali script and Sylheti Nagri, and back:
+
+- **Live demo:** https://saaty121.github.io/sylheti-mis/transliterate.html — type MIS Latin and get Bengali + Nagri instantly (Bengali input gives MIS).
+- `python3 mis_bengali.py "VUMI KILAN ASO?"` → তুমি কিলান আসো? (MIS → Bengali, exact)
+- `python3 mis_bengali.py --to-mis "তুমি কিলান আসো?"` → VUMI KILAN ASO? (Bengali → MIS, best effort)
+- `python3 nagri_to_mis.py --reverse "VUMI KILAN ASO?"` → ꠔꠥꠝꠤ ꠇꠤꠟꠣꠘ ꠀꠌꠧ? (MIS → Nagri)
+- `python3 nagri_to_mis.py "ꠔꠥꠝꠤ ꠇꠤꠟꠣꠘ ꠀꠌꠧ?"` → VUMI KILAN ASO? (Nagri → MIS)
+
+Conversion is phonetic (letter-by-letter per MIS), so output can differ from conventional spellings (e.g. KUB → কুব, not খুব). Nagri tone pairs merge in MIS (no tone marks).
+
 ## Usage in language data
 
 MIS Latin is used for Sylheti (syl_Latn) in Meta's BOUQuET dataset contributions. A proposal to add a Latin variant (syl-latn) with automatic conversion to the Sylheti Wikipedia is under community discussion.
