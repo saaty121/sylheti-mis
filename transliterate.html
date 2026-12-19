@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MIS লিপ্যন্তর — সিলেটি ল্যাটিন ↔ বাংলা ↔ নাগরি</title>
+<style>
+  body{font-family:system-ui,"Noto Sans Bengali",sans-serif;max-width:760px;margin:24px auto;padding:0 16px;line-height:1.6}
+  h1{font-size:1.4rem} textarea{width:100%;min-height:90px;font-size:1.1rem;padding:10px;box-sizing:border-box}
+  .out{border:1px solid #ccc;border-radius:8px;padding:12px;margin:12px 0;font-size:1.2rem;min-height:2em;white-space:pre-wrap}
+  .lbl{font-weight:700;margin-top:18px} .note{color:#555;font-size:.92rem}
+  button{font-size:1rem;padding:8px 14px;margin:4px 4px 4px 0}
+</style>
+</head>
+<body>
+<h1>MIS লিপ্যন্তর ব্যবস্থা</h1>
+<p>Modern International Sylheti (MIS) — মাহবুবুল আলম। MIS ল্যাটিন লিখুন; বাংলা ও সিলেটি নাগরি রূপ সঙ্গে সঙ্গে পাবেন। বাংলা লিখলেও MIS পাবেন।</p>
+<textarea id="inp" placeholder="VUMI KILAN ASO?">VUMI KILAN ASO? AMI SILET VONE AISI.</textarea>
+<div>
+  <button onclick="setSample('VUMI KILAN ASO? AMI SILET VONE AISI.')">নমুনা ১</button>
+  <button onclick="setSample('AMMU AMI BAV XAIVAM, FETO LAGISE.')">নমুনা ২</button>
+  <button onclick="setSample('তুমি কিলান আসো?')">বাংলা নমুনা</button>
+</div>
+<div class="lbl">বাংলা বর্ণমালায়</div>
+<div class="out" id="bn"></div>
+<div class="lbl">সিলেটি নাগরি বর্ণমালায়</div>
+<div class="out" id="ng"></div>
+<div class="lbl">MIS ল্যাটিনে (বাংলা ইনপুটের জন্য)</div>
+<div class="out" id="mis"></div>
+<p class="note">নিয়ম: প্রতিটি MIS অক্ষরের নির্দিষ্ট IPA (V=/t/, W=/d/, X=/x/, Y=/ʃ/, Q=/ɽ/, Z=/ŋ/; শব্দের শুরুতে Q=/q/, Z=/ɐŋ/)। রূপান্তর ধ্বনিভিত্তিক — প্রচলিত বানান (যেমন খুব, ঢাকা) থেকে আলাদা হতে পারে। নাগরিতে স্বরভেদ (tone) MIS-এ নেই বলে মিশে যায়। পূর্ণ নিয়ম: <a href="https://github.com/saaty121/sylheti-mis">github.com/saaty121/sylheti-mis</a></p>
+<script>
+const VOW=new Set("AEIOU");
+const CONS_BN={B:"ব",C:"চ",D:"ড",F:"ফ",G:"গ",H:"হ",J:"জ",K:"ক",L:"ল",M:"ম",N:"ন",P:"প",Q:"ড়",R:"র",S:"স",T:"ট",V:"ত",W:"দ",X:"খ",Y:"শ"};
+const SIGNS={A:"া",E:"ে",I:"ি",O:"ো",U:"ু"};
+const INDEP={A:"আ",E:"এ",I:"ই",O:"ও",U:"উ"};
+function qIsQaf(w,i){if(i!==0)return false;return [...w.slice(1)].some(c=>!VOW.has(c)&&c!=="Q");}
+function misWordBN(w){
+  let out="",i=0;const n=w.length;
+  while(i<n){const ch=w[i];
+    if(VOW.has(ch)){out+=INDEP[ch];i++;continue;}
+    if(ch==="Z"){out+=(i===0?"অং":"ং");i++;continue;}
+    let base=(ch==="Q"&&qIsQaf(w,i))?"ক়":CONS_BN[ch];
+    if(!base){out+=ch;i++;continue;}
+    out+=base;let j=i+1;
+    if(j<n&&VOW.has(w[j])){out+=SIGNS[w[j]];j++;
+      while(j<n&&VOW.has(w[j])){out+=({A:"য়া",E:"য়"})[w[j]]||INDEP[w[j]];j++;}
+      i=j;
+    }else{if(j<n)out+="্";i=j;}
+  }
+  return out;
+}
+function misToBN(t){return t.replace(/[A-Za-z]+/g,m=>misWordBN(m.toUpperCase())).replace(/\./g,"।");}
+const MIS_CONS={X:"ꠇ",K:"ꠇ",G:"ꠉ",S:"ꠌ",C:"ꠌ",J:"ꠎ",T:"ꠐ",D:"ꠒ",V:"ꠔ",W:"ꠖ",N:"ꠘ",F:"ꠙ",P:"ꠙ",B:"ꠛ",M:"ꠝ",R:"ꠞ",L:"ꠟ",Q:"ꠠ",Y:"ꠡ",H:"ꠢ"};
+const NVL={A:"ꠀ",I:"ꠁ",U:"ꠃ",E:"ꠄ",O:"ꠅ"};
+const NVS={A:"ꠣ",I:"ꠤ",U:"ꠥ",E:"ꠦ",O:"ꠧ"};
+function misWordNG(w){
+  w=w.toUpperCase();let out="",i=0;const n=w.length;
+  while(i<n){const ch=w[i];
+    if(ch==="Z"){out+=(i===0?"ꠀꠋ":"ꠋ");i++;}
+    else if(NVL[ch]){out+=NVL[ch];i++;if(ch==="O"&&w[i]==="I"){out+="ꠂ";i++;}}
+    else if(MIS_CONS[ch]){out+=MIS_CONS[ch];i++;let vows=[];
+      while(i<n&&NVL[w[i]]){vows.push(w[i]);i++;}
+      if(vows.length===0){if(i<n)out+="꠆";}
+      else if(vows.length===1&&vows[0]==="O"){if(i>=n)out+=NVS.O;}
+      else if(vows.join("")==="OI"){out+="ꠂ";}
+      else{out+=NVS[vows[0]];for(const v of vows.slice(1))out+=(v==="I"?"ꠂ":NVL[v]);}
+    }else{out+=ch;i++;}
+  }
+  return out;
+}
+function misToNG(t){return t.replace(/[A-Za-z]+/g,m=>misWordNG(m));}
+const BN_CONS={};for(const[k,v]of Object.entries(CONS_BN))BN_CONS[v]=k;
+const BN_SIGNS={};for(const[k,v]of Object.entries(SIGNS))BN_SIGNS[v]=k;
+const BN_INDEP={};for(const[k,v]of Object.entries(INDEP))BN_INDEP[v]=k;BN_INDEP["অ"]="O";
+function bnWordMIS(w){
+  let out="",i=0;const n=w.length;
+  while(i<n){const ch=w[i],two=w.substr(i,2);
+    if(two==="ড়"||two==="ঢ়"){out+="Q";i+=2;
+      if(i<n&&BN_SIGNS[w[i]]){out+=BN_SIGNS[w[i]];i++;}
+      else if(i<n&&w[i]!=="্")out+="O";
+      continue;}
+    if(BN_CONS[ch]){out+=BN_CONS[ch];i++;
+      if(i<n&&BN_SIGNS[w[i]]){out+=BN_SIGNS[w[i]];i++;
+        while(i<n&&BN_INDEP[w[i]]&&w[i]!=="অ"){out+=BN_INDEP[w[i]];i++;}}
+      else if(i<n&&w[i]==="্"){i++;}
+      else if(i<n){out+="O";}
+      continue;}
+    if(BN_INDEP[ch]){out+=BN_INDEP[ch];i++;continue;}
+    if(ch==="ং"){out+="Z";i++;continue;}
+    if(ch==="্"){i++;continue;}
+    out+=ch;i++;
+  }
+  return out;
+}
+function bnToMIS(t){return t.replace(/।/g,".").replace(/[\u0980-\u09FF]+/g,m=>bnWordMIS(m));}
+function render(){
+  const t=document.getElementById("inp").value;
+  const isBN=/[\u0980-\u09FF]/.test(t);
+  const mis=isBN?bnToMIS(t):t.toUpperCase();
+  document.getElementById("bn").textContent=isBN?t:misToBN(t);
+  document.getElementById("ng").textContent=misToNG(mis);
+  document.getElementById("mis").textContent=mis;
+}
+function setSample(s){document.getElementById("inp").value=s;render();}
+document.getElementById("inp").addEventListener("input",render);
+render();
+</script>
+</body>
+</html>
