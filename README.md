@@ -55,6 +55,28 @@ Convert between MIS Latin, IPA, Bengali script, and Sylheti Nagri — every dire
 
 Conversion is phonetic (letter-by-letter per MIS), so output can differ from conventional spellings (e.g. KUB → কুব, not খুব). Nagri tone pairs merge in MIS (no tone marks).
 
+## Bengali correspondences
+
+The author's Bengali-script equivalents for MIS letters (the converter follows this table; the first-listed form is the default output, variants are recognised on input):
+
+| MIS | Bengali | MIS | Bengali |
+|---|---|---|---|
+| A | আ, া | N | ন, ণ, ঞ, ঁ |
+| B | ব, ভ | O | ও, ো |
+| C | চ | P | প |
+| D | ড, ঢ | Q | ড়, ঢ়, ক্ব (word-initial with another consonant) |
+| E | এ, ে | R | র |
+| F | ফ | S | ছ, স (/s/) |
+| G | গ, ঘ | T | ট, ঠ |
+| H | হ | U | উ, ু, ঊ, ূ |
+| I | ই, ি, ঈ, ী | V | ত, থ, ৎ |
+| J | জ, ঝ, য | W | দ, ধ |
+| K | ক | X | খ |
+| L | ল | Y | শ, ষ, স |
+| M | ম | Z | ং, ঙ |
+
+Special combinations: Ri ঋ/ৃ (Rin ঋণ, Mrivvu মৃত্যু); Ae আয়/ায় (Jae জায়); Ea য়া (Noea নয়া); Ia ইয়া (Baia ভাইয়া); Kk ক্ক/ক্ষা (Yikka শিক্ষা); Gg গ্গ/জ্ঞ (Biggan বিজ্ঞান); Jj য্য (Yaijjo শাইয্যো).
+
 ## Usage in language data
 
 MIS Latin is used for Sylheti (syl_Latn) in Meta's BOUQuET dataset contributions. A proposal to add a Latin variant (syl-latn) with automatic conversion to the Sylheti Wikipedia is under community discussion.
