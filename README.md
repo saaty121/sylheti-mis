@@ -44,7 +44,7 @@ Haflozg=/hɐflɔŋɡ/ · bajaror=/bɐdʒɐɾɔɾ/ · boqo=/bɔɽɔ/ · cotpotir=
 
 Convert between MIS Latin, IPA, Bengali script, and Sylheti Nagri — every direction passes through MIS, the reference form:
 
-- **Live demo:** https://saaty121.github.io/sylheti-mis/transliterate.html — type in any one of MIS Latin, IPA, Bengali, or Nagri and get the other three instantly.
+- **Live demo / installable app:** https://saaty121.github.io/sylheti-mis/transliterate.html — type in any one of MIS Latin, IPA, Bengali, or Nagri and get the other three instantly. On a phone, use the browser menu "Add to Home screen" / "Install app" to install it; it then works offline.
 - `python3 mis_ipa.py "VUMI KILAN ASO?"` → tumi kilɐn ɐsɔ? (MIS → IPA)
 - `python3 mis_ipa.py --to-mis "/tumi kilɐn ɐsɔ/"` → VUMI KILAN ASO? (IPA → MIS)
 - `python3 mis_bengali.py "VUMI KILAN ASO?"` → তুমি কিলান আসো? (MIS → Bengali, exact)
