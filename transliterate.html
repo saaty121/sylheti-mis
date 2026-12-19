@@ -50,7 +50,7 @@
   <button class="copyBtn" id="dlBtn" style="display:none" onclick="downloadWav()">অডিও ডাউনলোড (WAV)</button>
   <span class="note" id="ttsStatus"></span>
 </div>
-<p class="note">কণ্ঠ: Meta MMS-TTS সিলেটি মডেল (<a href="https://huggingface.co/facebook/mms-tts-syl">facebook/mms-tts-syl</a>), লাইসেন্স <a href="https://creativecommons.org/licenses/by-nc/4.0/">CC BY-NC 4.0</a> — অবাণিজ্যিক ব্যবহারের জন্য। প্রথমবার শুনতে মডেলটি ডাউনলোড হবে (কিছুটা সময় লাগতে পারে), এরপর ব্রাউজারেই অডিও তৈরি হবে। উচ্চারণ MIS নিয়ম (ব্যতিক্রমসহ) অনুযায়ী অক্ষরে অক্ষরে রূপান্তরিত লেখা থেকে তৈরি হয়।</p>
+<p class="note">কণ্ঠ: Meta MMS-TTS সিলেটি মডেল (<a href="https://huggingface.co/facebook/mms-tts-syl">facebook/mms-tts-syl</a>), লাইসেন্স <a href="https://creativecommons.org/licenses/by-nc/4.0/">CC BY-NC 4.0</a> — অবাণিজ্যিক ব্যবহারের জন্য। অডিও প্রথমে সার্ভার থেকে দ্রুত আসে; সার্ভার না পেলে ব্রাউজারেই তৈরি হয় (প্রথমবার মডেল ডাউনলোডে কিছুটা সময় লাগতে পারে)। উচ্চারণ MIS নিয়ম (ব্যতিক্রমসহ) অনুযায়ী অক্ষরে অক্ষরে রূপান্তরিত লেখা থেকে তৈরি হয়।</p>
 <p class="note">ভয়েস টাইপিং: Meta MMS সিলেটি শোনার মডেল (facebook/mms-1b-all, syl), লাইসেন্স CC BY-NC 4.0 — অবাণিজ্যিক ব্যবহারের জন্য। শোনা লেখা MIS নিয়মে রূপান্তরিত হয়ে বাক্সে বসে।</p>
 <p class="note">নিয়ম: প্রতিটি MIS অক্ষরের নির্দিষ্ট IPA (V=/t/, W=/d/, X=/x/, Y=/ʃ/, Q=/ɽ/, Z=/ŋ/; শব্দের শুরুতে Q=/q/, Z=/ɐŋ/)। সব রূপান্তর MIS হয়ে যায় — MIS-ই মান রূপ। রূপান্তর ধ্বনিভিত্তিক, তাই প্রচলিত বানান (খুব, ঢাকা) থেকে আলাদা হতে পারে। নাগরির স্বরভেদ (tone) MIS-এ নেই বলে মিশে যায়। পূর্ণ নিয়ম ও কোড: <a href="https://github.com/saaty121/sylheti-mis">github.com/saaty121/sylheti-mis</a></p>
 <script>
@@ -286,6 +286,62 @@ const MIS_ROMAN={A:"a",B:"b",C:"ch",D:"ḍ",E:"e",F:"f",G:"g",H:"h",I:"i",J:"j",
 function misWordRoman(w){w=w.toUpperCase();let out="";for(let i=0;i<w.length;i++){const ch=w[i];
   if(ch==="Q"&&qIsQaf(w,i))out+="ḳ";else if(ch==="Z"&&i===0)out+="ang";else out+=MIS_ROMAN[ch]||ch.toLowerCase();}return out;}
 function misToRoman(t){return t.replace(/[A-Za-z]+/g,m=>misWordRoman(m));}
+// Prosodic chunking: split at punctuation and assign pause lengths so the
+// speech breathes where the punctuation asks it to.
+function prosodicChunks(text){
+  const PAUSE={"…":750,"...":750,".":550,"?":550,"!":550,"।":550,";":350,":":350,",":250,"—":350,"–":250};
+  const out=[];let buf="";
+  const flush=(pauseMs)=>{const t=buf.trim();if(t)out.push({text:t,pauseMs});buf="";};
+  for(let i=0;i<text.length;i++){
+    const ch=text[i];
+    if(ch==="."&&text.slice(i,i+3)==="..."){flush(750);i+=2;continue;}
+    if(PAUSE[ch]!==undefined){flush(PAUSE[ch]);continue;}
+    if(ch==="\n"){flush(650);continue;}
+    buf+=ch;
+  }
+  flush(0);
+  if(!out.length)out.push({text:text.trim(),pauseMs:0});
+  out[out.length-1].pauseMs=0;
+  return out;
+}
+// Merge WAV blobs with silence gaps (server path).
+async function mergeWavBlobs(blobs,pausesMs){
+  try{
+    const ctx=new (window.AudioContext||window.webkitAudioContext)();
+    const decoded=[];
+    for(const b of blobs){decoded.push(await ctx.decodeAudioData(await b.arrayBuffer()));}
+    const sr=decoded[0].sampleRate;
+    let total=0;
+    decoded.forEach((d,i)=>{total+=d.length+Math.round(sr*(pausesMs[i]||0)/1000);});
+    const merged=new Float32Array(total);let off=0;
+    decoded.forEach((d,i)=>{
+      merged.set(d.getChannelData(0),off);off+=d.length;
+      off+=Math.round(sr*(pausesMs[i]||0)/1000);
+    });
+    await ctx.close();
+    return floatToWav(merged,sr);
+  }catch(e){return null;}
+}
+// Fast server path: Hugging Face Inference API (Meta MMS-TTS syl).
+// Falls back to the in-browser model if the server is unavailable.
+async function serverTTS(romanText){
+  const endpoints=[
+    "https://api-inference.huggingface.co/models/facebook/mms-tts-syl",
+    "https://router.huggingface.co/hf-inference/models/facebook/mms-tts-syl"
+  ];
+  for(const url of endpoints){
+    try{
+      const ctl=new AbortController();
+      const timer=setTimeout(()=>ctl.abort(),25000);
+      const r=await fetch(url,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({inputs:romanText}),signal:ctl.signal});
+      clearTimeout(timer);
+      if(!r.ok)continue;
+      const blob=await r.blob();
+      if(blob&&blob.size>1000)return blob;
+    }catch(e){/* try next endpoint, then local fallback */}
+  }
+  return null;
+}
 async function speakBox(btn){
   const misText=(document.getElementById("mis").textContent||"").trim();
   if(!misText){setStatus("আগে কিছু লিখুন।");return;}
@@ -301,20 +357,39 @@ async function speakBox(btn){
       setStatus("বাজছে।");
       return;
     }
+    // Split into prosodic chunks and honour punctuation with real pauses:
+    // comma 250ms, semicolon/colon 350ms, sentence end 550ms, ellipsis 750ms.
+    const chunks=prosodicChunks(romanText);
+    setStatus("সার্ভার থেকে অডিও আসছে…");
+    const serverParts=await Promise.all(chunks.map(c=>serverTTS(c.text)));
+    if(serverParts.every(b=>b)){
+      const merged=await mergeWavBlobs(serverParts,chunks.map(c=>c.pauseMs));
+      if(merged){
+        lastWavUrl=URL.createObjectURL(merged);
+        ttsCache.set(romanText,{url:lastWavUrl,wav:merged});
+        document.getElementById("dlBtn").style.display="";
+        const audio=new Audio(lastWavUrl);
+        await audio.play();
+        setStatus("বাজছে।");
+        return;
+      }
+    }
     const pipe=await loadTTS();
     setStatus("অডিও তৈরি হচ্ছে…");
-    // Synthesize sentence by sentence; play the first as soon as it is ready.
-    const chunks=romanText.match(/[^.?!।]+[.?!।]?/g).map(s=>s.trim()).filter(Boolean);
+    // Synthesize chunk by chunk; play the first as soon as it is ready,
+    // with punctuation pauses between chunks.
     const parts=[];let sampleRate=16000;let playQueue=Promise.resolve();let started=false;
-    for(const chunk of chunks){
-      const out=await pipe(chunk);
+    for(let ci=0;ci<chunks.length;ci++){
+      const out=await pipe(chunks[ci].text);
       sampleRate=out.sampling_rate;
-      parts.push(out.audio);
+      const pause=new Float32Array(Math.round(sampleRate*chunks[ci].pauseMs/1000));
+      parts.push(out.audio);parts.push(pause);
       const url=URL.createObjectURL(floatToWav(out.audio,out.sampling_rate));
+      const pauseMs=chunks[ci].pauseMs;
       playQueue=playQueue.then(()=>new Promise(res=>{
         const a=new Audio(url);
         if(!started){started=true;setStatus("বাজছে।");}
-        a.onended=()=>{URL.revokeObjectURL(url);res();};
+        a.onended=()=>{URL.revokeObjectURL(url);setTimeout(res,pauseMs);};
         a.onerror=()=>res();
         a.play().catch(()=>res());
       }));
