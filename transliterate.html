@@ -50,7 +50,7 @@
   <button class="copyBtn" id="dlBtn" style="display:none" onclick="downloadWav()">অডিও ডাউনলোড (WAV)</button>
   <span class="note" id="ttsStatus"></span>
 </div>
-<p class="note">কণ্ঠ: Meta MMS-TTS সিলেটি মডেল (<a href="https://huggingface.co/facebook/mms-tts-syl">facebook/mms-tts-syl</a>), লাইসেন্স <a href="https://creativecommons.org/licenses/by-nc/4.0/">CC BY-NC 4.0</a> — অবাণিজ্যিক ব্যবহারের জন্য। অডিও প্রথমে সার্ভার থেকে দ্রুত আসে; সার্ভার না পেলে ব্রাউজারেই তৈরি হয় (প্রথমবার মডেল ডাউনলোডে কিছুটা সময় লাগতে পারে)। উচ্চারণ MIS নিয়ম (ব্যতিক্রমসহ) অনুযায়ী অক্ষরে অক্ষরে রূপান্তরিত লেখা থেকে তৈরি হয়।</p>
+<p class="note">কণ্ঠ: Meta MMS-TTS সিলেটি মডেল (<a href="https://huggingface.co/facebook/mms-tts-syl">facebook/mms-tts-syl</a>), লাইসেন্স <a href="https://creativecommons.org/licenses/by-nc/4.0/">CC BY-NC 4.0</a> — অবাণিজ্যিক ব্যবহারের জন্য। অডিও ব্রাউজারেই তৈরি হয় (প্রথমবার মডেল ডাউনলোডে কিছুটা সময় লাগতে পারে); সার্ভার-ভিত্তিক দ্রুত পথ শীঘ্রই যুক্ত হবে। উচ্চারণ MIS নিয়ম (ব্যতিক্রমসহ) অনুযায়ী অক্ষরে অক্ষরে রূপান্তরিত লেখা থেকে তৈরি হয়।</p>
 <p class="note">ভয়েস টাইপিং: Meta MMS সিলেটি শোনার মডেল (facebook/mms-1b-all, syl), লাইসেন্স CC BY-NC 4.0 — অবাণিজ্যিক ব্যবহারের জন্য। শোনা লেখা MIS নিয়মে রূপান্তরিত হয়ে বাক্সে বসে।</p>
 <p class="note">নিয়ম: প্রতিটি MIS অক্ষরের নির্দিষ্ট IPA (V=/t/, W=/d/, X=/x/, Y=/ʃ/, Q=/ɽ/, Z=/ŋ/; শব্দের শুরুতে Q=/q/, Z=/ɐŋ/)। সব রূপান্তর MIS হয়ে যায় — MIS-ই মান রূপ। রূপান্তর ধ্বনিভিত্তিক, তাই প্রচলিত বানান (খুব, ঢাকা) থেকে আলাদা হতে পারে। নাগরির স্বরভেদ (tone) MIS-এ নেই বলে মিশে যায়। পূর্ণ নিয়ম ও কোড: <a href="https://github.com/saaty121/sylheti-mis">github.com/saaty121/sylheti-mis</a></p>
 <script>
@@ -322,25 +322,21 @@ async function mergeWavBlobs(blobs,pausesMs){
     return floatToWav(merged,sr);
   }catch(e){return null;}
 }
-// Fast server path: Hugging Face Inference API (Meta MMS-TTS syl).
-// Falls back to the in-browser model if the server is unavailable.
+// Fast server path: enabled when the Sylheti TTS server (HF Space) is live.
+// Hugging Face's public Inference API requires authentication and blocks
+// browser POSTs (verified 2026-12-20), so no public endpoint is used here.
+const TTS_SERVER_URL=""; // e.g. "https://mahbubslt-sylheti-tts-server.hf.space"
 async function serverTTS(romanText){
-  const endpoints=[
-    "https://api-inference.huggingface.co/models/facebook/mms-tts-syl",
-    "https://router.huggingface.co/hf-inference/models/facebook/mms-tts-syl"
-  ];
-  for(const url of endpoints){
-    try{
-      const ctl=new AbortController();
-      const timer=setTimeout(()=>ctl.abort(),25000);
-      const r=await fetch(url,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({inputs:romanText}),signal:ctl.signal});
-      clearTimeout(timer);
-      if(!r.ok)continue;
-      const blob=await r.blob();
-      if(blob&&blob.size>1000)return blob;
-    }catch(e){/* try next endpoint, then local fallback */}
-  }
-  return null;
+  if(!TTS_SERVER_URL)return null;
+  try{
+    const ctl=new AbortController();
+    const timer=setTimeout(()=>ctl.abort(),25000);
+    const r=await fetch(TTS_SERVER_URL+"/tts",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({text:romanText}),signal:ctl.signal});
+    clearTimeout(timer);
+    if(!r.ok)return null;
+    const blob=await r.blob();
+    return (blob&&blob.size>1000)?blob:null;
+  }catch(e){return null;}
 }
 async function speakBox(btn){
   const misText=(document.getElementById("mis").textContent||"").trim();
