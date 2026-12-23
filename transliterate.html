@@ -147,14 +147,14 @@ function bnWordMIS(w){
   return out;
 }
 function bnToMIS(t){return t.replace(/।/g,".").replace(/[\u0980-\u09FF]+/g,m=>bnWordMIS(m));}
-const MIS_CONS={X:"ꠇ",K:"ꠇ",G:"ꠉ",S:"ꠌ",C:"ꠌ",J:"ꠎ",T:"ꠐ",D:"ꠒ",V:"ꠔ",W:"ꠖ",N:"ꠘ",F:"ꠙ",P:"ꠙ",B:"ꠛ",M:"ꠝ",R:"ꠞ",L:"ꠟ",Q:"ꠠ",Y:"ꠡ",H:"ꠢ"};
+const MIS_CONS={X:"ꠈ",K:"ꠇ",G:"ꠉ",S:"ꠍ",C:"ꠌ",J:"ꠎ",T:"ꠐ",D:"ꠒ",V:"ꠔ",W:"ꠖ",N:"ꠘ",F:"ꠚ",P:"ꠙ",B:"ꠛ",M:"ꠝ",R:"ꠞ",L:"ꠟ",Q:"ꠠ",Y:"ꠡ",H:"ꠢ"};
 const NVL={A:"ꠀ",I:"ꠁ",U:"ꠃ",E:"ꠄ",O:"ꠅ"};
 const NVS={A:"ꠣ",I:"ꠤ",U:"ꠥ",E:"ꠦ",O:"ꠧ"};
 function misWordNG(w){
   w=w.toUpperCase();let out="",i=0;const n=w.length;
   while(i<n){const ch=w[i];
     if(ch==="Z"){out+=(i===0?"ꠀꠋ":"ꠋ");i++;}
-    else if(NVL[ch]){out+=NVL[ch];i++;if(ch==="O"&&w[i]==="I"){out+="ꠂ";i++;}}
+    else if(NVL[ch]){if(ch==="O"&&w[i+1]==="I"){out+="ꠅꠤ";i+=2;}else{out+=NVL[ch];i++;}}
     else if(MIS_CONS[ch]){out+=MIS_CONS[ch];i++;let vows=[];
       while(i<n&&NVL[w[i]]){vows.push(w[i]);i++;}
       if(vows.length===0){if(i<n)out+="꠆";}
@@ -168,7 +168,7 @@ function misWordNG(w){
 function misToNG(t){return t.replace(/[A-Za-z]+/g,m=>misWordNG(m));}
 const NG_INDEP={"ꠀ":"A","ꠁ":"I","ꠃ":"U","ꠄ":"E","ꠅ":"O"};
 const NG_SIGN={"ꠣ":"A","ꠤ":"I","ꠥ":"U","ꠦ":"E","ꠧ":"O"};
-const NG_CONS={"ꠇ":"X","ꠈ":"X","ꠉ":"G","ꠊ":"G","ꠌ":"S","ꠍ":"S","ꠎ":"J","ꠏ":"J","ꠐ":"T","ꠑ":"T","ꠒ":"D","ꠓ":"D","ꠔ":"V","ꠕ":"V","ꠖ":"W","ꠗ":"W","ꠘ":"N","ꠙ":"F","ꠚ":"F","ꠛ":"B","ꠜ":"B","ꠝ":"M","ꠞ":"R","ꠟ":"L","ꠠ":"Q","ꠡ":"Y","ꠢ":"H"};
+const NG_CONS={"ꠇ":"K","ꠈ":"X","ꠉ":"G","ꠊ":"G","ꠌ":"C","ꠍ":"S","ꠎ":"J","ꠏ":"J","ꠐ":"T","ꠑ":"T","ꠒ":"D","ꠓ":"D","ꠔ":"V","ꠕ":"V","ꠖ":"W","ꠗ":"W","ꠘ":"N","ꠙ":"P","ꠚ":"F","ꠛ":"B","ꠜ":"B","ꠝ":"M","ꠞ":"R","ꠟ":"L","ꠠ":"Q","ꠡ":"Y","ꠢ":"H"};
 const NG_EXC={"ꠞꠇ꠆ꠔ":"ROXVO","ꠁꠌ꠆ꠍꠣ":"ICCA","ꠌꠣꠘꠌꠠꠣ":"SANCOQA","ꠛꠦꠘꠇ":"BEZK","ꠍꠤꠟꠐꠤ":"SILETI","ꠍꠤꠟꠦꠐ":"SILET","ꠓꠣꠇꠣ":"WAKA"};
 const NG_DEL_BEFORE=new Set(["ꠞ","ꠐ","ꠑ","ꠌ","ꠍ","ꠎ","ꠏ","ꠡ","ꠇ","ꠈ"]);
 const NG_NEVER_DEL=new Set(["ꠟ","ꠞ","ꠝ"]);
@@ -201,7 +201,7 @@ function ngWordMIS(w){
     if(NG_SIGN[ch]){out+=NG_SIGN[ch];prevVowel=true;i++;continue;}
     if(ch==="꠆"||ch==="꠬"){prevVowel=false;i++;continue;}
     if(NG_CONS[ch]){
-      const letter=NG_KO.has(ch)?ngKoLetter(w,i):NG_CONS[ch];
+      const letter=NG_CONS[ch];
       const nx=w[i+1];
       if(nx==="꠆"||nx==="꠬"){out+=letter;prevVowel=false;i++;continue;}
       if(NG_SIGN[nx]){out+=letter+NG_SIGN[nx];prevVowel=true;i+=2;continue;}
