@@ -2,7 +2,9 @@
 
 **Author:** Mahbubul Alom, Sylheti language researcher
 **Standard:** Modern International Sylheti (MIS) / Modern Standard Sylheti (MSS)
-**Reference page:** https://syl.wikipedia.org/wiki/User:Mahbubslt/Modern_International_Sylheti_(MIS)
+**Main reference:** Mahbubul Alom, *Sylheti Spelling and Pronunciation Rules* — https://www.scribd.com/document/1031238071/Sylheti-Spelling-and-Pronunciation-Rules-By-Mahbubul-Alom
+**Dataset:** https://huggingface.co/datasets/mahbubslt/sylheti-mis
+**Converter app:** https://saaty121.github.io/sylheti-mis/transliterate.html
 
 MIS is a Latin-script orthography for the Sylheti language (ISO 639-3: syl). It is fully deterministic: every Latin letter has exactly one IPA value, there are no digraphs, and pronunciation can be derived mechanically from spelling. This makes MIS suitable for language technology (TTS, ASR, machine translation), teaching, and script conversion.
 
