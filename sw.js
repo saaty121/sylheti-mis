@@ -1,4 +1,4 @@
-const CACHE = "mis-transliterate-v11";
+const CACHE = "mis-transliterate-v12";
 const ASSETS = [
   "./transliterate.html",
   "./manifest.json",
