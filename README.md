@@ -3,7 +3,6 @@
 **Author:** Mahbubul Alom, Sylheti language researcher
 **Standard:** Modern International Sylheti (MIS) / Modern Standard Sylheti (MSS)
 **Reference page:** https://syl.wikipedia.org/wiki/User:Mahbubslt/Modern_International_Sylheti_(MIS)
-**Full rules document (PDF):** https://www.scribd.com/document/1031238071/Sylheti-Spelling-and-Pronunciation-Rules-By-Mahbubul-Alom
 
 MIS is a Latin-script orthography for the Sylheti language (ISO 639-3: syl). It is fully deterministic: every Latin letter has exactly one IPA value, there are no digraphs, and pronunciation can be derived mechanically from spelling. This makes MIS suitable for language technology (TTS, ASR, machine translation), teaching, and script conversion.
 
@@ -37,45 +36,13 @@ Haflozg=/hɐflɔŋɡ/ · bajaror=/bɐdʒɐɾɔɾ/ · boqo=/bɔɽɔ/ · cotpotir=
 
 ## Contents of this package
 
-- `nagri_to_mis.py` — bidirectional Sylheti Nagri ↔ MIS converter (53/53 unit tests; 99.5% rule coverage on three pilot Wikipedia articles).
+- `mis_ipa.py` — MIS Latin ↔ IPA.
+- `mis_bengali.py` — MIS Latin ↔ Bengali script (author's correspondence table, updated 20 December 2026).
+- `mis_nagri.py` — MIS Latin ↔ Sylheti Nagri (author's Syl-latn ↔ Syl-nagri table, 23 December 2026: K ꠇ, X ꠈ, C ꠌ, S ꠍ, F ꠚ, P ꠙ, Oi ꠂ/ꠅꠤ).
+- `bengali_nagri.py` — Bengali script ↔ Sylheti Nagri, through MIS (author's Nagri → Bengali table, 23 December 2026).
+- `nagri_to_mis.py` — corpus converter for existing Nagri texts (e.g. Sylheti Wikipedia) → MIS, with inherent-vowel and tone-merger handling (53/53 unit tests; 99.5% rule coverage on three pilot Wikipedia articles).
 - `CONVERSION-TABLE.md` — full Nagri→IPA→MIS conversion table, rules, decision log, and Wikimedia Language Converter mapping (syl-sylo / syl-latn).
-
-## Transliteration system
-
-Convert between MIS Latin, IPA, Bengali script, and Sylheti Nagri — every direction passes through MIS, the reference form:
-
-- **Live demo / installable app:** https://saaty121.github.io/sylheti-mis/transliterate.html — type in any one of MIS Latin, IPA, Bengali, or Nagri and get the other three instantly. On a phone, use the browser menu "Add to Home screen" / "Install app" to install it; it then works offline.
-- `python3 mis_ipa.py "VUMI KILAN ASO?"` → tumi kilɐn ɐsɔ? (MIS → IPA)
-- `python3 mis_ipa.py --to-mis "/tumi kilɐn ɐsɔ/"` → VUMI KILAN ASO? (IPA → MIS)
-- `python3 mis_bengali.py "VUMI KILAN ASO?"` → তুমি কিলান আসো? (MIS → Bengali, exact)
-- `python3 mis_bengali.py --to-mis "তুমি কিলান আসো?"` → VUMI KILAN ASO? (Bengali → MIS, best effort)
-- `python3 nagri_to_mis.py --reverse "VUMI KILAN ASO?"` → ꠔꠥꠝꠤ ꠇꠤꠟꠣꠘ ꠀꠌꠧ? (MIS → Nagri)
-- `python3 nagri_to_mis.py "ꠔꠥꠝꠤ ꠇꠤꠟꠣꠘ ꠀꠌꠧ?"` → VUMI KILAN ASO? (Nagri → MIS)
-- Hub functions in mis_ipa.py: bengali_to_ipa, ipa_to_bengali, nagri_to_ipa, ipa_to_nagri, bengali_to_nagri, nagri_to_bengali.
-
-Conversion is phonetic (letter-by-letter per MIS), so output can differ from conventional spellings (e.g. KUB → কুব, not খুব). Nagri tone pairs merge in MIS (no tone marks).
-
-## Bengali correspondences
-
-The author's Bengali-script equivalents for MIS letters (the converter follows this table; the first-listed form is the default output, variants are recognised on input):
-
-| MIS | Bengali | MIS | Bengali |
-|---|---|---|---|
-| A | আ, া | N | ন, ণ, ঞ, ঁ |
-| B | ব, ভ | O | ও, ো |
-| C | চ | P | প |
-| D | ড, ঢ | Q | ড়, ঢ়, ক্ব (word-initial with another consonant) |
-| E | এ, ে | R | র |
-| F | ফ | S | ছ, স (/s/) |
-| G | গ, ঘ | T | ট, ঠ |
-| H | হ | U | উ, ু, ঊ, ূ |
-| I | ই, ি, ঈ, ী | V | ত, থ, ৎ |
-| J | জ, ঝ, য | W | দ, ধ |
-| K | ক | X | খ |
-| L | ল | Y | শ, ষ, স |
-| M | ম | Z | ং, ঙ |
-
-Special combinations: Ri ঋ/ৃ (Rin ঋণ, Mrivvu মৃত্যু); Ae আয়/ায় (Jae জায়); Ea য়া (Noea নয়া); Ia ইয়া (Baia ভাইয়া); Kk ক্ক/ক্ষা (Yikka শিক্ষা); Gg গ্গ/জ্ঞ (Biggan বিজ্ঞান); Jj য্য (Yaijjo শাইয্যো).
+- `transliterate.html` — four-way converter web app (MIS ↔ IPA ↔ Bengali ↔ Nagri): https://saaty121.github.io/sylheti-mis/transliterate.html
 
 ## Usage in language data
 
