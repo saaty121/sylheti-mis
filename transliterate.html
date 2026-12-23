@@ -7,11 +7,10 @@
 <link rel="manifest" href="manifest.json">
 <link rel="icon" href="icons/icon-192.png">
 <link rel="apple-touch-icon" href="icons/icon-192.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Syloti+Nagri&display=swap" rel="stylesheet">
+
 <title>MIS লিপ্যন্তর — ল্যাটিন ↔ IPA ↔ বাংলা ↔ নাগরি</title>
 <style>
+  @font-face{font-family:"Noto Sans Syloti Nagri";src:url("fonts/noto-sans-syloti-nagri.woff2") format("woff2");font-weight:400;font-style:normal;font-display:swap}
   body{font-family:system-ui,"Noto Sans Bengali",sans-serif;max-width:760px;margin:24px auto;padding:0 16px;line-height:1.6}
   h1{font-size:1.4rem} textarea{width:100%;min-height:90px;font-size:1.1rem;padding:10px;box-sizing:border-box}
   .out{border:1px solid #ccc;border-radius:8px;padding:12px;margin:8px 0 14px;font-size:1.2rem;min-height:2em;white-space:pre-wrap}
@@ -326,8 +325,18 @@ function prosodicChunks(text){
   }
   flush(0);
   if(!out.length)out.push({text:text.trim(),pauseMs:0});
-  out[out.length-1].pauseMs=0;
-  return out;
+  // The MMS model fails on very short chunks (OrtRun Split error,
+  // input shape {1,1,3}); merge chunks under 15 characters into a
+  // neighbour, keeping the longer pause.
+  const merged=[];
+  for(const c of out){
+    const prev=merged[merged.length-1];
+    if(prev&&c.text.length<15){prev.text+=" "+c.text;prev.pauseMs=Math.max(prev.pauseMs,c.pauseMs);}
+    else if(prev&&prev.text.length<15){prev.text+=" "+c.text;prev.pauseMs=c.pauseMs;}
+    else merged.push({...c});
+  }
+  merged[merged.length-1].pauseMs=0;
+  return merged;
 }
 // Merge WAV blobs with silence gaps (server path).
 async function mergeWavBlobs(blobs,pausesMs){
