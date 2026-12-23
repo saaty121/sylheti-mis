@@ -8,21 +8,50 @@
 
 MIS is a Latin-script orthography for the Sylheti language (ISO 639-3: syl). It is fully deterministic: every Latin letter has exactly one IPA value, there are no digraphs, and pronunciation can be derived mechanically from spelling. This makes MIS suitable for language technology (TTS, ASR, machine translation), teaching, and script conversion.
 
-## Letter table
+## Letter table — all scripts
 
-| Letter | IPA | Letter | IPA | Letter | IPA |
-|---|---|---|---|---|---|
-| A | /ɐ/ | J | /dʒ/ | S | /s/ |
-| B | /b/ | K | /k/ | T | /ʈ/ |
-| C | /tʃ/ | L | /l/ | U | /u/ |
-| D | /ɖ/ | M | /m/ | V | /t/ |
-| E | /e/ | N | /n/ | W | /d/ |
-| F | /f/ | O | /ɔ/ | X | /x/ |
-| G | /ɡ/ | P | /p/ | Y | /ʃ/ |
-| H | /h/ | Q | /ɽ/ | Z | /ŋ/ |
-| I | /i/ | R | /ɾ/ | | |
+Author's correspondence tables: MIS Latin ↔ IPA ↔ Bengali ↔ Sylheti Nagri
+(Bengali table updated 20 December 2026; Nagri tables 23 December 2026).
+The first-listed form is the conversion default; the other forms are
+recognised on input.
+
+| MIS | IPA | Bengali | Nagri |
+|---|---|---|---|
+| A | /ɐ/ | আ, া | ꠀ, ꠣ |
+| B | /b/ | ব, ভ | ꠛ, ꠜ |
+| C | /tʃ/ | চ | ꠌ |
+| D | /ɖ/ | ড, ঢ | ꠒ, ꠓ |
+| E | /e/ | এ, ে | ꠄ, ꠦ |
+| F | /f/ | ফ | ꠚ |
+| G | /ɡ/ | গ, ঘ | ꠉ, ꠊ |
+| H | /h/ | হ | ꠢ |
+| I | /i/ | ই, ি, ঈ, ী | ꠁ, ꠤ |
+| J | /dʒ/ | জ, ঝ, য | ꠎ, ꠏ |
+| K | /k/ | ক | ꠇ |
+| L | /l/ | ল | ꠟ |
+| M | /m/ | ম | ꠝ |
+| N | /n/ | ন, ণ, ঞ, ঁ | ꠘ |
+| O | /ɔ/ | ও, ো, য়ো | ꠅ, ꠧ |
+| P | /p/ | প | ꠙ |
+| Q | /ɽ/ | ড়, ঢ় | ꠠ |
+| R | /ɾ/ | র | ꠞ |
+| S | /s/ | ছ, স | ꠍ |
+| T | /ʈ/ | ট, ঠ | ꠐ, ꠑ |
+| U | /u/ | উ, ু, ঊ, ূ | ꠃ, ꠥ |
+| V | /t/ | ত, থ, ৎ | ꠔ, ꠕ |
+| W | /d/ | দ, ধ | ꠖ, ꠗ |
+| X | /x/ | খ | ꠈ |
+| Y | /ʃ/ | শ, ষ, স | ꠡ |
+| Z | /ŋ/ | ং, ঙ | ꠋ |
+| Oi | /ɔi/ | ঐ, ৈ | ꠂ, ꠅꠤ |
 
 Vowel sequences are read letter by letter: AI=/ɐi/, OI=/ɔi/, AO=/ɐɔ/, AU=/ɐu/, OU=/ɔu/, IO=/iɔ/.
+ꠂ is only ঐ/ৈ (Oi); Ai writes ꠣꠁ.
+
+Special Bengali correspondences: Ri — রি, ঋ, ৃ (Rin ঋণ, Mrivvu মৃত্যু) ·
+Ae — আয়, ায় (Jae জায়) · Ea — য়া (Noea নয়া) · Ia — ইয়া (Baia ভাইয়া) ·
+Kk — ক্ক, ক্ষা (Yikka শিক্ষা) · Gg — গ্গ, জ্ঞ (Biggan বিজ্ঞান) ·
+Jj — য্য (Yaijjo সাইয্য) · Eo — এয়ো (Maeo মায়ো).
 
 ## Exceptions
 
