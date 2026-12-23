@@ -81,8 +81,12 @@ def _mis_word_to_nagri(word):
                 out.append(DVISVARA)
             else:
                 out.append(VOWEL_SIGN[vows[0]])
-                for v in vows[1:]:
-                    out.append(DVISVARA if v == "I" else VOWEL_LETTER[v])
+                for k in range(1, len(vows)):
+                    # ꠂ is only ঐ/ৈ (OI); AI writes ꠣꠁ (author, 23 Dec 2026)
+                    if vows[k] == "I" and vows[k - 1] == "O":
+                        out.append(DVISVARA)
+                    else:
+                        out.append(VOWEL_LETTER[vows[k]])
         else:
             out.append(ch)
             i += 1

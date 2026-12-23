@@ -163,7 +163,7 @@ function misWordNG(w){
       if(vows.length===0){if(i<n)out+="꠆";}
       else if(vows.length===1&&vows[0]==="O"){if(i>=n)out+=NVS.O;}
       else if(vows.join("")==="OI"){out+="ꠂ";}
-      else{out+=NVS[vows[0]];for(const v of vows.slice(1))out+=(v==="I"?"ꠂ":NVL[v]);}
+      else{out+=NVS[vows[0]];for(let k=1;k<vows.length;k++)out+=(vows[k]==="I"&&vows[k-1]==="O"?"ꠂ":NVL[vows[k]]);}
     }else{out+=ch;i++;}
   }
   return out;
