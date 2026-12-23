@@ -263,18 +263,26 @@ function loadTTS(){
         setStatus("কণ্ঠের মডেল ডাউনলোড হচ্ছে… "+Math.round(100*p.loaded/p.total)+"% (শুধু প্রথমবার)");
       }else if(p&&p.status==="ready")setStatus("মডেল তৈরি।");
     };
-    let lastErr=null;
-    // Fast path: WebGPU + fp16. Fallback: WASM + int8 (q8).
-    if(navigator.gpu){
+    // Fast path: WebGPU + fp16, validated with a real synthesis because
+    // some phones load it but fail at run time (OrtRun Split error).
+    // Fallback: WASM + int8 (q8). A phone that failed WebGPU once skips
+    // it on later visits.
+    const skipGpu=(()=>{try{return localStorage.getItem("mis-tts-skip-gpu")==="1";}catch(e){return false;}})();
+    if(navigator.gpu&&!skipGpu){
       try{
-        ttsPipe=await pipeline("text-to-speech","mahbubslt/mms-tts-syl-onnx",{dtype:"fp16",device:"webgpu",progress_callback:progress});
-      }catch(e){lastErr=e;ttsPipe=null;}
+        const p=await pipeline("text-to-speech","mahbubslt/mms-tts-syl-onnx",{dtype:"fp16",device:"webgpu",progress_callback:progress});
+        const test=await p("tumi kilan aso");
+        if(!test||!test.audio||test.audio.length<1000)throw new Error("empty audio");
+        ttsPipe=p;
+      }catch(e){
+        ttsPipe=null;
+        try{localStorage.setItem("mis-tts-skip-gpu","1");}catch(_){}
+      }
     }
     if(!ttsPipe){
       ttsPipe=await pipeline("text-to-speech","mahbubslt/mms-tts-syl-onnx",{dtype:"q8",progress_callback:progress});
+      try{await ttsPipe("tumi kilan aso");}catch(e){}
     }
-    // Warm up kernels so the first real synthesis is fast.
-    try{await ttsPipe("a");}catch(e){}
     setStatus("মডেল তৈরি।");
     return ttsPipe;
   })();
@@ -399,6 +407,7 @@ async function speakBox(btn){
         // Some phones fail in the WebGPU/fp16 path (OrtRun Split error).
         // Rebuild once on WASM/q8 and retry the same chunk.
         setStatus("অন্য পদ্ধতিতে অডিও তৈরি হচ্ছে…");
+        try{localStorage.setItem("mis-tts-skip-gpu","1");}catch(_){}
         ttsPipe=null;ttsLoading=null;
         const {pipeline,env}=await import("https://cdn.jsdelivr.net/npm/@huggingface/transformers@3.5.2/dist/transformers.min.js");
         env.allowLocalModels=false;
