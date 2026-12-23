@@ -1,9 +1,10 @@
-const CACHE = "mis-transliterate-v13";
+const CACHE = "mis-transliterate-v14";
 const ASSETS = [
   "./transliterate.html",
   "./manifest.json",
   "./icons/icon-192.png",
-  "./icons/icon-512.png"
+  "./icons/icon-512.png",
+  "./fonts/noto-sans-syloti-nagri.woff2"
 ];
 
 self.addEventListener("install", (e) => {
