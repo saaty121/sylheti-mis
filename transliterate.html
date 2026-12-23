@@ -7,6 +7,9 @@
 <link rel="manifest" href="manifest.json">
 <link rel="icon" href="icons/icon-192.png">
 <link rel="apple-touch-icon" href="icons/icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Syloti+Nagri&display=swap" rel="stylesheet">
 <title>MIS লিপ্যন্তর — ল্যাটিন ↔ IPA ↔ বাংলা ↔ নাগরি</title>
 <style>
   body{font-family:system-ui,"Noto Sans Bengali",sans-serif;max-width:760px;margin:24px auto;padding:0 16px;line-height:1.6}
@@ -18,6 +21,7 @@
   .row .lbl{margin-top:0}
   .copyBtn{font-size:.9rem;padding:5px 12px;border:1px solid #0b5e59;background:#fff;color:#0b5e59;border-radius:6px;cursor:pointer}
   .copyBtn:active{background:#0b5e59;color:#fff}
+  #ng,textarea{font-family:"Noto Sans Syloti Nagri",system-ui,"Noto Sans Bengali",sans-serif}
 </style>
 </head>
 <body>
@@ -36,7 +40,7 @@
   <button onclick="setSample('VUMI KILAN ASO? AMI SILET VONE AISI.')">MIS নমুনা</button>
   <button onclick="setSample('tumi kilɐn ɐsɔ?')">IPA নমুনা</button>
   <button onclick="setSample('তুমি কিলান আসো?')">বাংলা নমুনা</button>
-  <button onclick="setSample('ꠔꠥꠝꠤ ꠇꠤꠟꠣꠘ ꠀꠌꠧ?')">নাগরি নমুনা</button>
+  <button onclick="setSample('ꠔꠥꠝꠤ ꠇꠤꠟꠣꠘ ꠀꠍꠧ?')">নাগরি নমুনা</button>
 </div>
 <div class="row"><span class="lbl">MIS ল্যাটিন</span><span><button class="copyBtn" onclick="speakBox(this)">শুনুন</button><button class="copyBtn" onclick="copyText('mis',this)">কপি</button></span></div>
 <div class="out" id="mis"></div>
@@ -383,13 +387,25 @@ async function speakBox(btn){
         return;
       }
     }
-    const pipe=await loadTTS();
+    let pipe=await loadTTS();
     setStatus("অডিও তৈরি হচ্ছে…");
     // Synthesize chunk by chunk; play the first as soon as it is ready,
     // with punctuation pauses between chunks.
     const parts=[];let sampleRate=16000;let playQueue=Promise.resolve();let started=false;
     for(let ci=0;ci<chunks.length;ci++){
-      const out=await pipe(chunks[ci].text);
+      let out;
+      try{out=await pipe(chunks[ci].text);}
+      catch(e){
+        // Some phones fail in the WebGPU/fp16 path (OrtRun Split error).
+        // Rebuild once on WASM/q8 and retry the same chunk.
+        setStatus("অন্য পদ্ধতিতে অডিও তৈরি হচ্ছে…");
+        ttsPipe=null;ttsLoading=null;
+        const {pipeline,env}=await import("https://cdn.jsdelivr.net/npm/@huggingface/transformers@3.5.2/dist/transformers.min.js");
+        env.allowLocalModels=false;
+        pipe=await pipeline("text-to-speech","mahbubslt/mms-tts-syl-onnx",{dtype:"q8"});
+        ttsPipe=pipe;
+        out=await pipe(chunks[ci].text);
+      }
       sampleRate=out.sampling_rate;
       const pause=new Float32Array(Math.round(sampleRate*chunks[ci].pauseMs/1000));
       parts.push(out.audio);parts.push(pause);
