@@ -15,35 +15,35 @@ Author's correspondence tables: MIS Latin ↔ IPA ↔ Bengali ↔ Sylheti Nagri
 The first-listed form is the conversion default; the other forms are
 recognised on input.
 
-| MIS | IPA | IPA name | Bengali | Nagri |
+| MIS | Letter name | IPA | Bengali | Nagri |
 |---|---|---|---|---|
-| A | /ɐ/ | near-open central vowel | আ, া | ꠀ, ꠣ |
-| B | /b/ | voiced bilabial plosive | ব, ভ | ꠛ, ꠜ |
-| C | /tʃ/ | voiceless postalveolar affricate | চ | ꠌ |
-| D | /ɖ/ | voiced retroflex plosive | ড, ঢ | ꠒ, ꠓ |
-| E | /e/ | close-mid front vowel | এ, ে | ꠄ, ꠦ |
-| F | /f/ | voiceless labiodental fricative | ফ | ꠚ |
-| G | /ɡ/ | voiced velar plosive | গ, ঘ | ꠉ, ꠊ |
-| H | /h/ | voiceless glottal fricative | হ | ꠢ |
-| I | /i/ | close front vowel | ই, ি, ঈ, ী | ꠁ, ꠤ |
-| J | /dʒ/ | voiced postalveolar affricate | জ, ঝ, য | ꠎ, ꠏ |
-| K | /k/ | voiceless velar plosive | ক | ꠇ |
-| L | /l/ | alveolar lateral approximant | ল | ꠟ |
-| M | /m/ | bilabial nasal | ম | ꠝ |
-| N | /n/ | alveolar nasal | ন, ণ, ঞ, ঁ | ꠘ |
-| O | /ɔ/ | open-mid back rounded vowel | ও, ো, য়ো | ꠅ, ꠧ |
-| P | /p/ | voiceless bilabial plosive | প | ꠙ |
-| Q | /ɽ/ | retroflex flap | ড়, ঢ় | ꠠ |
-| R | /ɾ/ | alveolar tap | র | ꠞ |
-| S | /s/ | voiceless alveolar fricative | ছ, স | ꠍ |
-| T | /ʈ/ | voiceless retroflex plosive | ট, ঠ | ꠐ, ꠑ |
-| U | /u/ | close back rounded vowel | উ, ু, ঊ, ূ | ꠃ, ꠥ |
-| V | /t/ | voiceless dental plosive | ত, থ, ৎ | ꠔ, ꠕ |
-| W | /d/ | voiced dental plosive | দ, ধ | ꠖ, ꠗ |
-| X | /x/ | voiceless velar fricative | খ | ꠈ |
-| Y | /ʃ/ | voiceless postalveolar fricative | শ, ষ, স | ꠡ |
-| Z | /ŋ/ | velar nasal | ং, ঙ | ꠋ |
-| Oi | /ɔi/ | open-mid back rounded diphthong | ঐ, ৈ | ꠂ, ꠅꠤ |
+| A | /ɐ/ | /ɐ/ | আ, া | ꠀ, ꠣ |
+| B | /be/ | /b/ | ব, ভ | ꠛ, ꠜ |
+| C | /tʃi/ | /tʃ/ | চ | ꠌ |
+| D | /ɖɐ/ | /ɖ/ | ড, ঢ | ꠒ, ꠓ |
+| E | /e/ | /e/ | এ, ে | ꠄ, ꠦ |
+| F | /fe/ | /f/ | ফ | ꠚ |
+| G | /ɡi/ | /ɡ/ | গ, ঘ | ꠉ, ꠊ |
+| H | /hɐ/ | /h/ | হ | ꠢ |
+| I | /i/ | /i/ | ই, ি, ঈ, ী | ꠁ, ꠤ |
+| J | /dʒe/ | /dʒ/ | জ, ঝ, য | ꠎ, ꠏ |
+| K | /kɔ/ | /k/ | ক | ꠇ |
+| L | /li/ | /l/ | ল | ꠟ |
+| M | /mu/ | /m/ | ম | ꠝ |
+| N | /ni/ | /n/ | ন, ণ, ঞ, ঁ | ꠘ |
+| O | /ɔ/ | /ɔ/ | ও, ো, য়ো | ꠅ, ꠧ |
+| P | /pi/ | /p/ | প | ꠙ |
+| Q | /ɽɐi/ | /ɽ/ | ড়, ঢ় | ꠠ |
+| R | /ɾe/ | /ɾ/ | র | ꠞ |
+| S | /si/ | /s/ | ছ, স | ꠍ |
+| T | /ʈɐ/ | /ʈ/ | ট, ঠ | ꠐ, ꠑ |
+| U | /u/ | /u/ | উ, ু, ঊ, ূ | ꠃ, ꠥ |
+| V | /ti/ | /t/ | ত, থ, ৎ | ꠔ, ꠕ |
+| W | /du/ | /d/ | দ, ধ | ꠖ, ꠗ |
+| X | /xɐ/ | /x/ | খ | ꠈ |
+| Y | /ʃi/ | /ʃ/ | শ, ষ, স | ꠡ |
+| Z | /ɐŋ/ | /ŋ/ | ং, ঙ | ꠋ |
+| Oi | — | /ɔi/ | ঐ, ৈ | ꠂ, ꠅꠤ |
 
 Vowel sequences are read letter by letter: AI=/ɐi/, OI=/ɔi/, AO=/ɐɔ/, AU=/ɐu/, OU=/ɔu/, IO=/iɔ/.
 ꠂ is only ঐ/ৈ (Oi); Ai writes ꠣꠁ.
