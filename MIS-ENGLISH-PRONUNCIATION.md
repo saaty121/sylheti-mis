@@ -57,44 +57,44 @@ Three English words for each MIS letter or letter pair. IPA is given as British 
 
 | Sylheti MIS | Examples: English word, IPA → Sylheti MIS spelling |
 |---|---|
-| A | sun /sʌn/ → **SAN**; about /əˈbaʊt/ → **ABAUT**; car /kɑː/ (BrE), /kɑr/ (AmE) → **KA** (AmE **KAR**) |
+| A | sun /sʌn/ → **SAN**; about /əˈbaʊt/ → **ABAUT**; car /kɑː/ (BrE), /kɑr/ (AmE) → **KAR** |
 | B | baby /ˈbeɪbi/ → **BEIBI**; book /bʊk/ → **BUK**; bus /bʌs/ → **BAS** |
-| C | chair /tʃeə/ (BrE), /tʃɛr/ (AmE) → **CEA**; cheese /tʃiːz/ (BrE), /tʃiz/ (AmE) → **CIX**; watch /wɒtʃ/ (BrE), /wɑtʃ/ (AmE) → **OAOC** |
-| D | dog /dɒɡ/ (BrE), /dɔɡ/ (AmE) → **DOG**; day /deɪ/ → **DEI**; door /dɔː/ (BrE), /dɔr/ (AmE) → **DO** (AmE **DOR**) |
+| C | chair /tʃeə/ (BrE), /tʃɛr/ (AmE) → **CEAR**; cheese /tʃiːz/ (BrE), /tʃiz/ (AmE) → **CIX**; watch /wɒtʃ/ (BrE), /wɑtʃ/ (AmE) → **OAOC** |
+| D | dog /dɒɡ/ (BrE), /dɔɡ/ (AmE) → **DOG**; day /deɪ/ → **DEI**; door /dɔː/ (BrE), /dɔr/ (AmE) → **DOR** |
 | E | bed /bed/ (BrE), /bɛd/ (AmE) → **BED**; pen /pen/ (BrE), /pɛn/ (AmE) → **PEN**; red /red/ (BrE), /rɛd/ (AmE) → **RED** |
 | F | fish /fɪʃ/ → **FIY**; fun /fʌn/ → **FAN**; leaf /liːf/ (BrE), /lif/ (AmE) → **LIF** |
 | G | go /ɡəʊ/ (BrE), /ɡoʊ/ (AmE) → **GOU**; good /ɡʊd/ → **GUD**; bag /bæɡ/ → **BEAG** |
 | H | hat /hæt/ → **HEAT**; home /həʊm/ (BrE), /hoʊm/ (AmE) → **HOUM**; happy /ˈhæpi/ → **HEAPI** |
 | I | see /siː/ (BrE), /si/ (AmE) → **SI**; sit /sɪt/ → **SIT**; fish /fɪʃ/ → **FIY** |
-| J | job /dʒɒb/ (BrE), /dʒɑb/ (AmE) → **JOB**; joy /dʒɔɪ/ → **JOI**; measure /ˈmeʒə/ (BrE), /ˈmɛʒər/ (AmE) → **MEAJA** (AmE **MEAJAR**) |
+| J | job /dʒɒb/ (BrE), /dʒɑb/ (AmE) → **JOB**; joy /dʒɔɪ/ → **JOI**; measure /ˈmeʒə/ (BrE), /ˈmɛʒər/ (AmE) → **MEAJAR** |
 | K | cat /kæt/ → **KEAT**; king /kɪŋ/ → **KIZ**; book /bʊk/ → **BUK** |
 | L | love /lʌv/ → **LAQ**; leg /leɡ/ (BrE), /lɛɡ/ (AmE) → **LEG**; school /skuːl/ (BrE), /skul/ (AmE) → **SKUL** |
 | M | man /mæn/ → **MEAN**; map /mæp/ → **MEAP**; home /həʊm/ (BrE), /hoʊm/ (AmE) → **HOUM** |
 | N | no /nəʊ/ (BrE), /noʊ/ (AmE) → **NOU**; sun /sʌn/ → **SAN**; pen /pen/ (BrE), /pɛn/ (AmE) → **PEN** |
-| O | hot /hɒt/ (BrE), /hɑt/ (AmE) → **HOT**; door /dɔː/ (BrE), /dɔr/ (AmE) → **DO** (AmE **DOR**); law /lɔː/ (BrE), /lɔ/ (AmE) → **LO** |
+| O | hot /hɒt/ (BrE), /hɑt/ (AmE) → **HOT**; door /dɔː/ (BrE), /dɔr/ (AmE) → **DOR**; law /lɔː/ (BrE), /lɔ/ (AmE) → **LO** |
 | P | pen /pen/ (BrE), /pɛn/ (AmE) → **PEN**; happy /ˈhæpi/ → **HEAPI**; cup /kʌp/ → **KAP** |
-| Q | van /væn/ → **QEAN**; love /lʌv/ → **LAQ**; river /ˈrɪvə/ (BrE), /ˈrɪvər/ (AmE) → **RIQA** (AmE **RIQAR**) |
-| R | red /red/ (BrE), /rɛd/ (AmE) → **RED**; river /ˈrɪvə/ (BrE), /ˈrɪvər/ (AmE) → **RIQA** (AmE **RIQAR**); car /kɑː/ (BrE), /kɑr/ (AmE) → **KA** (AmE **KAR**) |
+| Q | van /væn/ → **QEAN**; love /lʌv/ → **LAQ**; river /ˈrɪvə/ (BrE), /ˈrɪvər/ (AmE) → **RIQAR** |
+| R | red /red/ (BrE), /rɛd/ (AmE) → **RED**; river /ˈrɪvə/ (BrE), /ˈrɪvər/ (AmE) → **RIQAR**; car /kɑː/ (BrE), /kɑr/ (AmE) → **KAR** |
 | S | sun /sʌn/ → **SAN**; see /siː/ (BrE), /si/ (AmE) → **SI**; bus /bʌs/ → **BAS** |
 | T | tea /tiː/ (BrE), /ti/ (AmE) → **TI**; cat /kæt/ → **KEAT**; hot /hɒt/ (BrE), /hɑt/ (AmE) → **HOT** |
 | U | book /bʊk/ → **BUK**; food /fuːd/ (BrE), /fud/ (AmE) → **FUD**; put /pʊt/ → **PUT** |
 | V | think /θɪŋk/ → **VIZK**; three /θriː/ (BrE), /θri/ (AmE) → **VRI**; bath /bɑːθ/ (BrE), /bæθ/ (AmE) → **BAV** (AmE **BEAV**) |
-| W | this /ðɪs/ → **WIS**; mother /ˈmʌðə/ (BrE), /ˈmʌðər/ (AmE) → **MAWA** (AmE **MAWAR**); weather /ˈweðə/ (BrE), /ˈwɛðər/ (AmE) → **OAEWA** (AmE **OAEWAR**) |
+| W | this /ðɪs/ → **WIS**; mother /ˈmʌðə/ (BrE), /ˈmʌðər/ (AmE) → **MAWAR**; weather /ˈweðə/ (BrE), /ˈwɛðər/ (AmE) → **OAEWAR** |
 | X | zoo /zuː/ (BrE), /zu/ (AmE) → **XU**; nose /nəʊz/ (BrE), /noʊz/ (AmE) → **NOUX**; cheese /tʃiːz/ (BrE), /tʃiz/ (AmE) → **CIX** |
-| Y | fish /fɪʃ/ → **FIY**; shop /ʃɒp/ (BrE), /ʃɑp/ (AmE) → **YOP**; sugar /ˈʃʊɡə/ (BrE), /ˈʃʊɡər/ (AmE) → **YUGA** (AmE **YUGAR**) |
+| Y | fish /fɪʃ/ → **FIY**; shop /ʃɒp/ (BrE), /ʃɑp/ (AmE) → **YOP**; sugar /ˈʃʊɡə/ (BrE), /ˈʃʊɡər/ (AmE) → **YUGAR** |
 | Z | king /kɪŋ/ → **KIZ**; sing /sɪŋ/ → **SIZ**; think /θɪŋk/ → **VIZK** |
 | AI | my /maɪ/ → **MAI**; time /taɪm/ → **TAIM**; fly /flaɪ/ → **FLAI** |
 | EI | day /deɪ/ → **DEI**; name /neɪm/ → **NEIM**; cake /keɪk/ → **KEIK** |
 | OI | boy /bɔɪ/ → **BOI**; joy /dʒɔɪ/ → **JOI**; coin /kɔɪn/ → **KOIN** |
 | AU | now /naʊ/ → **NAU**; house /haʊs/ → **HAUS**; about /əˈbaʊt/ → **ABAUT** |
 | OU | go /ɡəʊ/ (BrE), /ɡoʊ/ (AmE) → **GOU**; home /həʊm/ (BrE), /hoʊm/ (AmE) → **HOUM**; nose /nəʊz/ (BrE), /noʊz/ (AmE) → **NOUX** |
-| EA | cat /kæt/ → **KEAT**; chair /tʃeə/ (BrE), /tʃɛr/ (AmE) → **CEA**; hair /heə/ (BrE), /hɛr/ (AmE) → **HEA** (AmE **HEAR**) |
-| IA | near /nɪə/ (BrE), /nɪr/ (AmE) → **NIA** (AmE **NIAR**); fear /fɪə/ (BrE), /fɪr/ (AmE) → **FIA** (AmE **FIAR**); idea /aɪˈdɪə/ (BrE), /aɪˈdɪr/ (AmE) → **AIDIA** (AmE **AIDIAR**) |
-| IE | yes /jes/ (BrE), /jɛs/ (AmE) → **IEES**; yellow /ˈjeləʊ/ (BrE), /ˈjɛloʊ/ (AmE) → **IELOU**; year /jɪə/ (BrE), /jɪr/ (AmE) → **IEIA** (AmE **IEIAR**) |
-| IO | young /jʌŋ/ → **IOAZ**; your /jɔː/ (BrE), /jɔr/ (AmE) → **IOO** (AmE **IOOR**); York /jɔːk/ (BrE), /jɔrk/ (AmE) → **IOK** (AmE **IORK**) |
+| EA | cat /kæt/ → **KEAT**; chair /tʃeə/ (BrE), /tʃɛr/ (AmE) → **CEAR**; hair /heə/ (BrE), /hɛr/ (AmE) → **HEAR** |
+| IA | near /nɪə/ (BrE), /nɪr/ (AmE) → **NIAR**; fear /fɪə/ (BrE), /fɪr/ (AmE) → **FIAR**; idea /aɪˈdɪə/ (BrE), /aɪˈdɪr/ (AmE) → **AIDIAR** |
+| IE | yes /jes/ (BrE), /jɛs/ (AmE) → **IEES**; yellow /ˈjeləʊ/ (BrE), /ˈjɛloʊ/ (AmE) → **IELOU**; year /jɪə/ (BrE), /jɪr/ (AmE) → **IEIAR** |
+| IO | young /jʌŋ/ → **IOAZ**; your /jɔː/ (BrE), /jɔr/ (AmE) → **IOOR**; York /jɔːk/ (BrE), /jɔrk/ (AmE) → **IOK** (AmE **IORK**) |
 | IU | use /juːz/ (BrE), /juz/ (AmE) → **IUX**; music /ˈmjuːzɪk/ (BrE), /ˈmjuzɪk/ (AmE) → **MIUXIK**; unit /ˈjuːnɪt/ (BrE), /ˈjunɪt/ (AmE) → **IUNIT** |
 | OA | we /wiː/ (BrE), /wi/ (AmE) → **OAI**; water /ˈwɔːtə/ (BrE), /ˈwɔtər/ (AmE) → **OATAR**; watch /wɒtʃ/ (BrE), /wɑtʃ/ (AmE) → **OAOC** |
-| UA | tour /tʊə/ (BrE), /tʊr/ (AmE) → **TUA** (AmE **TUAR**); sure /ʃʊə/ (BrE), /ʃʊr/ (AmE) → **YUA** (AmE **YUAR**); cure /kjʊə/ (BrE), /kjʊr/ (AmE) → **KIUA** (AmE **KIUAR**) |
+| UA | tour /tʊə/ (BrE), /tʊr/ (AmE) → **TUAR**; sure /ʃʊə/ (BrE), /ʃʊr/ (AmE) → **YUAR**; cure /kjʊə/ (BrE), /kjʊr/ (AmE) → **KIUAR** |
 
 
 ## American English examples
