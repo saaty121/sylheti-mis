@@ -141,3 +141,10 @@ Three American English words for each MIS letter and combined sound, with Americ
 | IU | music /ˈmjuzɪk/ → **MIUXIK**; use /juz/ → **IUX**; future /ˈfjutʃər/ → **FIUCAR** |
 | OA | water /ˈwɔtər/ → **OAOTAR**; window /ˈwɪndoʊ/ → **OAINDOU**; we /wi/ → **OAI** |
 | UA | tour /tʊr/ → **TUAR**; sure /ʃʊr/ → **YUAR**; pure /pjʊr/ → **PIUAR** |
+
+
+## Rule: T and R / নিয়ম: T এবং R
+
+**English:** In Sylheti English, **T will not be pronounced as D** as in American English (no flapping), and **R will not be lost or silent** as in British English. The writing always follows the British pronunciation/spelling basis, but sounds that are lost in British pronunciation will not be lost in Sylheti English; they will be pronounced and will come through. For example, *water* is **OAOTA** (T stays T, not D) and *car* is **KAR** (R is pronounced, not silent).
+
+**বাংলা:** সিলেটি ইংরেজিতে **T-কে আমেরিকান ইংরেজির মতো D হিসেবে উচ্চারণ করা হবে না** (কোনো ফ্ল্যাপিং হবে না), এবং **R ব্রিটিশ ইংরেজির মতো হারিয়ে যাবে না বা নীরব থাকবে না**। লেখা সবসময় ব্রিটিশ উচ্চারণ/বানানের ভিত্তি অনুসরণ করবে, কিন্তু ব্রিটিশ উচ্চারণে যেসব ধ্বনি হারিয়ে যায়, সিলেটি ইংরেজিতে সেগুলো হারিয়ে যাবে না; সেগুলো উচ্চারিত হবে এবং প্রকাশ পাবে। যেমন, *water* হলো **OAOTA** (T, T-ই থাকবে, D হবে না) এবং *car* হলো **KAR** (R উচ্চারিত হবে, নীরব থাকবে না)।
