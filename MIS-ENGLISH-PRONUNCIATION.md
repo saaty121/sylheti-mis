@@ -93,7 +93,7 @@ Three English words for each MIS letter or letter pair. IPA is given as British 
 | IE | yes /jes/ (BrE), /jɛs/ (AmE) → **IEES**; yellow /ˈjeləʊ/ (BrE), /ˈjɛloʊ/ (AmE) → **IELOU**; year /jɪə/ (BrE), /jɪr/ (AmE) → **IEIA** (AmE **IEIAR**) |
 | IO | young /jʌŋ/ → **IOAZ**; your /jɔː/ (BrE), /jɔr/ (AmE) → **IOO** (AmE **IOOR**); York /jɔːk/ (BrE), /jɔrk/ (AmE) → **IOK** (AmE **IORK**) |
 | IU | use /juːz/ (BrE), /juz/ (AmE) → **IUX**; music /ˈmjuːzɪk/ (BrE), /ˈmjuzɪk/ (AmE) → **MIUXIK**; unit /ˈjuːnɪt/ (BrE), /ˈjunɪt/ (AmE) → **IUNIT** |
-| OA | we /wiː/ (BrE), /wi/ (AmE) → **OAI**; water /ˈwɔːtə/ (BrE), /ˈwɔtər/ (AmE) → **OAOTAR**; watch /wɒtʃ/ (BrE), /wɑtʃ/ (AmE) → **OAOC** |
+| OA | we /wiː/ (BrE), /wi/ (AmE) → **OAI**; water /ˈwɔːtə/ (BrE), /ˈwɔtər/ (AmE) → **OATAR**; watch /wɒtʃ/ (BrE), /wɑtʃ/ (AmE) → **OAOC** |
 | UA | tour /tʊə/ (BrE), /tʊr/ (AmE) → **TUA** (AmE **TUAR**); sure /ʃʊə/ (BrE), /ʃʊr/ (AmE) → **YUA** (AmE **YUAR**); cure /kjʊə/ (BrE), /kjʊr/ (AmE) → **KIUA** (AmE **KIUAR**) |
 
 
@@ -122,7 +122,7 @@ Three American English words for each MIS letter and combined sound, with Americ
 | Q | very /ˈvɛri/ → **QERI**; river /ˈrɪvər/ → **RIQAR**; move /muv/ → **MUQ** |
 | R | run /rʌn/ → **RAN**; car /kɑr/ → **KAR**; teacher /ˈtitʃər/ → **TICAR** |
 | S | city /ˈsɪti/ → **SITI**; house /haʊs/ → **HAUS**; bus /bʌs/ → **BAS** |
-| T | time /taɪm/ → **TAIM**; water /ˈwɔtər/ → **OAOTAR**; night /naɪt/ → **NAIT** |
+| T | time /taɪm/ → **TAIM**; water /ˈwɔtər/ → **OATAR**; night /naɪt/ → **NAIT** |
 | U | put /pʊt/ → **PUT**; blue /blu/ → **BLU**; good /ɡʊd/ → **GUD** |
 | V | think /θɪŋk/ → **VIZK**; mouth /maʊθ/ → **MAUV**; health /hɛlθ/ → **HELV** |
 | W | mother /ˈmʌðər/ → **MAWAR**; this /ðɪs/ → **WIS**; brother /ˈbrʌðər/ → **BRAWAR** |
@@ -139,12 +139,17 @@ Three American English words for each MIS letter and combined sound, with Americ
 | IE | yes /jɛs/ → **IEES**; yellow /ˈjɛloʊ/ → **IELOU**; year /jɪr/ → **IEIAR** |
 | IO | young /jʌŋ/ → **IOAZ**; your /jɔr/ → **IOOR**; York /jɔrk/ → **IORK** |
 | IU | music /ˈmjuzɪk/ → **MIUXIK**; use /juz/ → **IUX**; future /ˈfjutʃər/ → **FIUCAR** |
-| OA | water /ˈwɔtər/ → **OAOTAR**; window /ˈwɪndoʊ/ → **OAINDOU**; we /wi/ → **OAI** |
+| OA | water /ˈwɔtər/ → **OATAR**; window /ˈwɪndoʊ/ → **OAINDOU**; we /wi/ → **OAI** |
 | UA | tour /tʊr/ → **TUAR**; sure /ʃʊr/ → **YUAR**; pure /pjʊr/ → **PIUAR** |
 
 
 ## Rule: T and R / নিয়ম: T এবং R
 
-**English:** In Sylheti English, **T will not be pronounced as D** as in American English (no flapping), and **R will not be lost or silent** as in British English. The writing always follows the British pronunciation/spelling basis, but sounds that are lost in British pronunciation will not be lost in Sylheti English; they will be pronounced and will come through. For example, *water* is **OAOTAR** (T stays T, not D) and *car* is **KAR** (R is pronounced, not silent).
+**English:** In Sylheti English, **T will not be pronounced as D** as in American English (no flapping), and **R will not be lost or silent** as in British English. The writing always follows the British pronunciation/spelling basis, but sounds that are lost in British pronunciation will not be lost in Sylheti English; they will be pronounced and will come through. For example, *water* is **OATAR** (T stays T, not D) and *car* is **KAR** (R is pronounced, not silent).
 
-**বাংলা:** সিলেটি ইংরেজিতে **T-কে আমেরিকান ইংরেজির মতো D হিসেবে উচ্চারণ করা হবে না** (কোনো ফ্ল্যাপিং হবে না), এবং **R ব্রিটিশ ইংরেজির মতো হারিয়ে যাবে না বা নীরব থাকবে না**। লেখা সবসময় ব্রিটিশ উচ্চারণ/বানানের ভিত্তি অনুসরণ করবে, কিন্তু ব্রিটিশ উচ্চারণে যেসব ধ্বনি হারিয়ে যায়, সিলেটি ইংরেজিতে সেগুলো হারিয়ে যাবে না; সেগুলো উচ্চারিত হবে এবং প্রকাশ পাবে। যেমন, *water* হলো **OAOTAR** (T, T-ই থাকবে, D হবে না) এবং *car* হলো **KAR** (R উচ্চারিত হবে, নীরব থাকবে না)।
+**বাংলা:** সিলেটি ইংরেজিতে **T-কে আমেরিকান ইংরেজির মতো D হিসেবে উচ্চারণ করা হবে না** (কোনো ফ্ল্যাপিং হবে না), এবং **R ব্রিটিশ ইংরেজির মতো হারিয়ে যাবে না বা নীরব থাকবে না**। লেখা সবসময় ব্রিটিশ উচ্চারণ/বানানের ভিত্তি অনুসরণ করবে, কিন্তু ব্রিটিশ উচ্চারণে যেসব ধ্বনি হারিয়ে যায়, সিলেটি ইংরেজিতে সেগুলো হারিয়ে যাবে না; সেগুলো উচ্চারিত হবে এবং প্রকাশ পাবে। যেমন, *water* হলো **OATAR** (T, T-ই থাকবে, D হবে না) এবং *car* হলো **KAR** (R উচ্চারিত হবে, নীরব থাকবে না)।
+
+
+**English (clarified rule):** Follow the British spelling/pronunciation basis, but **R is never dropped**. Sylheti spelling is written exactly as the pronunciation is heard: *water* = **OATAR** (not OAOTAR).
+
+**বাংলা (স্পষ্টীকৃত নিয়ম):** ব্রিটিশ বানান/উচ্চারণের ভিত্তি অনুসরণ করতে হবে, কিন্তু **R কখনো বাদ যাবে না**। সিলেটি বানান ঠিক যেভাবে উচ্চারণ শোনা যায় সেভাবেই লেখা হবে: *water* = **OATAR** (OAOTAR নয়)।
