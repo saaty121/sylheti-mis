@@ -95,3 +95,49 @@ Three English words for each MIS letter or letter pair. IPA is given as British 
 | IU | use /juːz/ (BrE), /juz/ (AmE) → **IUX**; music /ˈmjuːzɪk/ (BrE), /ˈmjuzɪk/ (AmE) → **MIUXIK**; unit /ˈjuːnɪt/ (BrE), /ˈjunɪt/ (AmE) → **IUNIT** |
 | OA | we /wiː/ (BrE), /wi/ (AmE) → **OAI**; water /ˈwɔːtə/ (BrE), /ˈwɔtər/ (AmE) → **OAOTA** (AmE **OAOTAR**); watch /wɒtʃ/ (BrE), /wɑtʃ/ (AmE) → **OAOC** |
 | UA | tour /tʊə/ (BrE), /tʊr/ (AmE) → **TUA** (AmE **TUAR**); sure /ʃʊə/ (BrE), /ʃʊr/ (AmE) → **YUA** (AmE **YUAR**); cure /kjʊə/ (BrE), /kjʊr/ (AmE) → **KIUA** (AmE **KIUAR**) |
+
+
+## American English examples
+
+Three American English words for each MIS letter and combined sound, with American IPA and the Sylheti MIS spelling. The spelling follows the same mapping (æ = EA, v = Q, z = X, θ = V, ð = W, ŋ = Z, ʃ = Y), and American /r/ is written R.
+
+| Sylheti MIS | American English examples: word, American IPA → Sylheti MIS spelling |
+|---|---|
+| A | cup /kʌp/ → **KAP**; father /ˈfɑðər/ → **FAWAR**; banana /bəˈnænə/ → **BANEANA** |
+| B | ball /bɔl/ → **BOL**; bread /brɛd/ → **BRED**; job /dʒɑb/ → **JOB** |
+| C | chicken /ˈtʃɪkən/ → **CIKAN**; lunch /lʌntʃ/ → **LANC**; teacher /ˈtitʃər/ → **TICAR** |
+| D | dog /dɔɡ/ → **DOG**; door /dɔr/ → **DOR**; red /rɛd/ → **RED** |
+| E | egg /ɛɡ/ → **EG**; ten /tɛn/ → **TEN**; friend /frɛnd/ → **FREND** |
+| F | phone /foʊn/ → **FOUN**; coffee /ˈkɔfi/ → **KOFI**; life /laɪf/ → **LAIF** |
+| G | game /ɡeɪm/ → **GEIM**; dog /dɔɡ/ → **DOG**; green /ɡrin/ → **GRIN** |
+| H | house /haʊs/ → **HAUS**; hello /həˈloʊ/ → **HALOU**; behind /bɪˈhaɪnd/ → **BIHAIND** |
+| I | big /bɪɡ/ → **BIG**; green /ɡrin/ → **GRIN**; city /ˈsɪti/ → **SITI** |
+| J | jump /dʒʌmp/ → **JAMP**; age /eɪdʒ/ → **EIJ**; vision /ˈvɪʒən/ → **QIJAN** |
+| K | king /kɪŋ/ → **KIZ**; back /bæk/ → **BEAK**; school /skul/ → **SKUL** |
+| L | light /laɪt/ → **LAIT**; ball /bɔl/ → **BOL**; school /skul/ → **SKUL** |
+| M | mother /ˈmʌðər/ → **MAWAR**; time /taɪm/ → **TAIM**; summer /ˈsʌmər/ → **SAMAR** |
+| N | night /naɪt/ → **NAIT**; ten /tɛn/ → **TEN**; morning /ˈmɔrnɪŋ/ → **MORNIZ** |
+| O | hot /hɑt/ → **HOT**; ball /bɔl/ → **BOL**; morning /ˈmɔrnɪŋ/ → **MORNIZ** |
+| P | park /pɑrk/ → **PARK**; happy /ˈhæpi/ → **HEAPI**; sleep /slip/ → **SLIP** |
+| Q | very /ˈvɛri/ → **QERI**; river /ˈrɪvər/ → **RIQAR**; move /muv/ → **MUQ** |
+| R | run /rʌn/ → **RAN**; car /kɑr/ → **KAR**; teacher /ˈtitʃər/ → **TICAR** |
+| S | city /ˈsɪti/ → **SITI**; house /haʊs/ → **HAUS**; bus /bʌs/ → **BAS** |
+| T | time /taɪm/ → **TAIM**; water /ˈwɔtər/ → **OAOTAR**; night /naɪt/ → **NAIT** |
+| U | put /pʊt/ → **PUT**; blue /blu/ → **BLU**; good /ɡʊd/ → **GUD** |
+| V | think /θɪŋk/ → **VIZK**; mouth /maʊθ/ → **MAUV**; health /hɛlθ/ → **HELV** |
+| W | mother /ˈmʌðər/ → **MAWAR**; this /ðɪs/ → **WIS**; brother /ˈbrʌðər/ → **BRAWAR** |
+| X | zoo /zu/ → **XU**; music /ˈmjuzɪk/ → **MIUXIK**; easy /ˈizi/ → **IXI** |
+| Y | she /ʃi/ → **YI**; fish /fɪʃ/ → **FIY**; nation /ˈneɪʃən/ → **NEIYAN** |
+| Z | morning /ˈmɔrnɪŋ/ → **MORNIZ**; sing /sɪŋ/ → **SIZ**; English /ˈɪŋɡlɪʃ/ → **IZGLIY** |
+| AI | light /laɪt/ → **LAIT**; my /maɪ/ → **MAI**; drive /draɪv/ → **DRAIQ** |
+| EI | game /ɡeɪm/ → **GEIM**; day /deɪ/ → **DEI**; rain /reɪn/ → **REIN** |
+| OI | boy /bɔɪ/ → **BOI**; voice /vɔɪs/ → **QOIS**; oil /ɔɪl/ → **OIL** |
+| AU | house /haʊs/ → **HAUS**; now /naʊ/ → **NAU**; town /taʊn/ → **TAUN** |
+| OU | phone /foʊn/ → **FOUN**; go /ɡoʊ/ → **GOU**; window /ˈwɪndoʊ/ → **OAINDOU** |
+| EA | cat /kæt/ → **KEAT**; back /bæk/ → **BEAK**; chair /tʃɛr/ → **CEAR** |
+| IA | near /nɪr/ → **NIAR**; dear /dɪr/ → **DIAR**; here /hɪr/ → **HIAR** |
+| IE | yes /jɛs/ → **IEES**; yellow /ˈjɛloʊ/ → **IELOU**; year /jɪr/ → **IEIAR** |
+| IO | young /jʌŋ/ → **IOAZ**; your /jɔr/ → **IOOR**; York /jɔrk/ → **IORK** |
+| IU | music /ˈmjuzɪk/ → **MIUXIK**; use /juz/ → **IUX**; future /ˈfjutʃər/ → **FIUCAR** |
+| OA | water /ˈwɔtər/ → **OAOTAR**; window /ˈwɪndoʊ/ → **OAINDOU**; we /wi/ → **OAI** |
+| UA | tour /tʊr/ → **TUAR**; sure /ʃʊr/ → **YUAR**; pure /pjʊr/ → **PIUAR** |
