@@ -1,4 +1,4 @@
-# MIS English Pronunciation (Sylheti English Accent) — by Mahbubul Alom
+# Sylheti English — by Mahbubul Alom
 
 This page maps British and American English sounds to the closest Sylheti MIS (Modern International Sylheti) letters and sounds.
 
