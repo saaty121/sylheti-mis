@@ -91,7 +91,7 @@ Three English words for each MIS letter or letter pair. IPA is given as British 
 | EA | cat /kæt/ → **KEAT**; chair /tʃeə/ (BrE), /tʃɛr/ (AmE) → **CEAR**; hair /heə/ (BrE), /hɛr/ (AmE) → **HEAR** |
 | IA | near /nɪə/ (BrE), /nɪr/ (AmE) → **NIAR**; fear /fɪə/ (BrE), /fɪr/ (AmE) → **FIAR**; idea /aɪˈdɪə/ (BrE), /aɪˈdɪr/ (AmE) → **AIDIAR** |
 | IE | yes /jes/ (BrE), /jɛs/ (AmE) → **IEES**; yellow /ˈjeləʊ/ (BrE), /ˈjɛloʊ/ (AmE) → **IELOU**; year /jɪə/ (BrE), /jɪr/ (AmE) → **IEIAR** |
-| IO | young /jʌŋ/ → **IOAZ**; your /jɔː/ (BrE), /jɔr/ (AmE) → **IOOR**; York /jɔːk/ (BrE), /jɔrk/ (AmE) → **IOK** (AmE **IORK**) |
+| IO | young /jʌŋ/ → **IOAZ**; your /jɔː/ (BrE), /jɔr/ (AmE) → **IOOR**; York /jɔːk/ (BrE), /jɔrk/ (AmE) → **IORK** |
 | IU | use /juːz/ (BrE), /juz/ (AmE) → **IUX**; music /ˈmjuːzɪk/ (BrE), /ˈmjuzɪk/ (AmE) → **MIUXIK**; unit /ˈjuːnɪt/ (BrE), /ˈjunɪt/ (AmE) → **IUNIT** |
 | OA | we /wiː/ (BrE), /wi/ (AmE) → **OAI**; water /ˈwɔːtə/ (BrE), /ˈwɔtər/ (AmE) → **OATAR**; watch /wɒtʃ/ (BrE), /wɑtʃ/ (AmE) → **OAOC** |
 | UA | tour /tʊə/ (BrE), /tʊr/ (AmE) → **TUAR**; sure /ʃʊə/ (BrE), /ʃʊr/ (AmE) → **YUAR**; cure /kjʊə/ (BrE), /kjʊr/ (AmE) → **KIUAR** |
