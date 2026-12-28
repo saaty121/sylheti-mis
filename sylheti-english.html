@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sylheti English Converter — by Mahbubul Alom</title>
+<style>
+*{box-sizing:border-box}body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;margin:0;background:#f4f6f8;color:#17202a}
+main{max-width:760px;margin:auto;padding:20px 16px 40px}h1{font-size:1.7rem;margin:.2em 0}.sub{color:#445;line-height:1.5}
+.card{background:#fff;border-radius:16px;padding:16px;box-shadow:0 2px 12px #0002;margin-top:16px}
+.toggle{display:flex;gap:8px;flex-wrap:wrap}button{font:inherit;border:0;border-radius:999px;padding:11px 16px;background:#e8edf2;cursor:pointer;min-height:44px}
+button.on{background:#14532d;color:#fff;font-weight:700}button.primary{background:#14532d;color:#fff;font-weight:700}
+textarea{width:100%;min-height:130px;font:inherit;font-size:1.1rem;padding:12px;border:1px solid #b8c2cc;border-radius:12px;margin-top:8px}
+#out{white-space:pre-wrap;word-break:break-word;background:#f0f7f1;border:1px solid #b9d6bf;border-radius:12px;padding:14px;min-height:80px;font-size:1.2rem;line-height:1.5}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.ex{background:#fff7e6}.small{font-size:.92rem;color:#445;line-height:1.55}
+label{font-weight:700;display:block;margin-top:14px}
+</style>
+</head>
+<body><main>
+<h1>Sylheti English Converter</h1>
+<p class="sub">by <strong>Mahbubul Alom</strong>. Convert between British/American English text and Sylheti English. Spelling as heard, <strong>R is never dropped</strong>, <strong>T is never D</strong> (no flapping), one sound written once but two real sounds kept. Q=/v/, X=/z/, V=/θ/, W=/ð/, Y=/ʃ/, Z=/ŋ/, EA=/æ/, OA=/w/. Examples: water=<strong>OATAR</strong>, chair=<strong>CEAR</strong>, saying=<strong>SEIZ</strong>.</p>
+<div class="card">
+<div class="toggle" role="group" aria-label="Direction">
+<button id="d1" class="on" onclick="setDir(1)">English → Sylheti English</button>
+<button id="d2" onclick="setDir(2)">Sylheti English → English</button>
+<button onclick="swap()" aria-label="Swap direction">⇄ Swap</button>
+</div>
+<label for="inp" id="inlab">English text</label>
+<textarea id="inp" placeholder="Type or paste text here…" oninput="convert()"></textarea>
+<label>Result</label>
+<div id="out" aria-live="polite"></div>
+<div class="row">
+<button class="primary" onclick="copyOut()">Copy result</button>
+<button onclick="clearAll()">Clear</button>
+<span id="msg" class="small"></span>
+</div>
+<div class="row">
+<button class="ex" onclick="example('water chair saying')">water chair saying</button>
+<button class="ex" onclick="example('The mother is saying thank you')">Example sentence</button>
+<button class="ex" onclick="example('I love Sylheti English')">I love Sylheti English</button>
+</div>
+<p class="small">Dictionary-based conversion with fallback spelling rules for words not in the dictionary, so results for uncommon words are a close approximation. Works on phones; no data leaves your device.</p>
+</div>
+<p class="small"><a href="MIS-ENGLISH-PRONUNCIATION.md">Sylheti English mapping and examples</a></p>
+</main>
+<script>
+const DICT={
+water:'OATAR',chair:'CEAR',saying:'SEIZ',say:'SEI',says:'SEX',said:'SED',thank:'VEANK',thanks:'VEANKS',you:'IU',your:'IOOR',yours:'IOORX',i:'AI',me:'MI',my:'MAI',we:'OAI',he:'HI',she:'YI',they:'WEI',them:'WEM',this:'WIS',that:'WEAT',these:'WIX',those:'WOUX',the:'WA',a:'A',an:'AN',and:'EAND',is:'IX',are:'AR',am:'EAM',was:'OAOX',were:'OAR',be:'BI',been:'BIN',have:'HEAQ',has:'HEAX',had:'HEAD',do:'DU',does:'DAX',did:'DID',go:'GOU',going:'GOUIZ',come:'KAM',coming:'KAMIZ',see:'SI',know:'NOU',get:'GET',make:'MEIK',take:'TEIK',love:'LAQ',like:'LAIK',good:'GUD',great:'GREIT',happy:'HEAPI',mother:'MAWAR',father:'FAWAR',brother:'BRAWAR',sister:'SISTAR',friend:'FREND',people:'PIPAL',man:'MEAN',woman:'OAUMAN',child:'CAILD',children:'CILDREN',house:'HAUS',home:'HOUM',school:'SKUL',book:'BUK',time:'TAIM',day:'DEI',night:'NAIT',morning:'MORNIZ',today:'TADEI',tomorrow:'TAMOROU',yesterday:'IESTARDEI',year:'IEIAR',sun:'SAN',about:'ABAUT',car:'KAR',baby:'BEIBI',bus:'BAS',cheese:'CIX',watch:'OAOC',dog:'DOG',door:'DOR',bed:'BED',pen:'PEN',red:'RED',fish:'FIY',fun:'FAN',leaf:'LIF',bag:'BEAG',hat:'HEAT',sit:'SIT',job:'JOB',joy:'JOI',measure:'MEAJAR',cat:'KEAT',king:'KIZ',leg:'LEG',map:'MEAP',no:'NOU',hot:'HOT',law:'LO',cup:'KAP',van:'QEAN',river:'RIQAR',tea:'TI',food:'FUD',put:'PUT',think:'VIZK',three:'VRI',bath:'BAV',weather:'OAEWAR',zoo:'XU',nose:'NOUX',shop:'YOP',sugar:'YUGAR',sing:'SIZ',my:'MAI',fly:'FLAI',name:'NEIM',cake:'KEIK',boy:'BOI',coin:'KOIN',now:'NAU',hair:'HEAR',near:'NIAR',fear:'FIAR',idea:'AIDIAR',yes:'IEES',yellow:'IELOU',young:'IOAZ',york:'IORK',use:'IUX',music:'MIUXIK',unit:'IUNIT',tour:'TUAR',sure:'YUAR',cure:'KIUAR',ball:'BOL',bread:'BRED',chicken:'CIKAN',lunch:'LANC',teacher:'TICAR',egg:'EG',ten:'TEN',phone:'FOUN',coffee:'KOFI',life:'LAIF',game:'GEIM',green:'GRIN',hello:'HALOU',behind:'BIHAIND',big:'BIG',city:'SITI',jump:'JAMP',age:'EIJ',vision:'QIJAN',back:'BEAK',light:'LAIT',summer:'SAMAR',park:'PARK',sleep:'SLIP',very:'QERI',move:'MUQ',run:'RAN',blue:'BLU',mouth:'MAUV',health:'HELV',easy:'IXI',nation:'NEIYAN',english:'IZGLIY',sylheti:'SILETI',drive:'DRAIQ',rain:'REIN',voice:'QOIS',oil:'OIL',town:'TAUN',window:'OAINDOU',dear:'DIAR',here:'HIAR',future:'FIUCAR',where:'OAER',what:'OAOT',when:'OAEN',why:'OAAI',how:'HAU',who:'HU',please:'PLIX',sorry:'SORI',welcome:'OAELKAM',one:'OAN',two:'TU',four:'FOR',five:'FAIQ',six:'SIKS',seven:'SEQEN',eight:'EIT',nine:'NAIN',ten:'TEN',first:'FARST',new:'NIU',old:'OULD',small:'SMOL',long:'LOZ',right:'RAIT',left:'LEFT',here:'HIAR',there:'WAER',with:'WIW',without:'WIWAUT',for:'FOR',from:'FROM',to:'TU',of:'AQ',in:'IN',on:'ON',at:'EAT',by:'BAI',not:'NOT',can:'KEAN',will:'OAIL',would:'OAUD',should:'YUD',could:'KUD',want:'OAONT',need:'NID',work:'OARK',read:'RID',write:'RAIT',speak:'SPIK',listen:'LISAN',learn:'LARN',language:'LEAZGUIJ',word:'OARD',words:'OARDX',sound:'SAUND',letter:'LETAR',letters:'LETARX'
+};
+const REV={};for(const k in DICT){if(!(DICT[k] in REV))REV[DICT[k]]=k}
+let dir=1;
+function setDir(d){dir=d;document.getElementById('d1').classList.toggle('on',d==1);document.getElementById('d2').classList.toggle('on',d==2);document.getElementById('inlab').textContent=d==1?'English text':'Sylheti English text';convert()}
+function swap(){const o=document.getElementById('out').textContent;document.getElementById('inp').value=o;setDir(dir==1?2:1)}
+function clearAll(){document.getElementById('inp').value='';convert()}
+function example(t){setDir(1);document.getElementById('inp').value=t;convert()}
+async function copyOut(){const t=document.getElementById('out').textContent;try{await navigator.clipboard.writeText(t);msg('Copied ✓')}catch(e){const ta=document.createElement('textarea');ta.value=t;document.body.appendChild(ta);ta.select();document.execCommand('copy');ta.remove();msg('Copied ✓')}}
+function msg(t){document.getElementById('msg').textContent=t;setTimeout(()=>document.getElementById('msg').textContent='',2000)}
+function convert(){const t=document.getElementById('inp').value;document.getElementById('out').textContent=t.replace(/[A-Za-z]+(?:'[A-Za-z]+)?/g,w=>dir==1?enToSyl(w):sylToEn(w))}
+function collapse(s){return s.replace(/(.)\1+/g,'$1')}
+function enToSyl(word){
+ let w=word.toLowerCase().replace(/'s$/,'');
+ if(DICT[w])return DICT[w];
+ if(w.endsWith('ing')&&DICT[w.slice(0,-3)])return collapse(DICT[w.slice(0,-3)]+'IZ');
+ if(w.endsWith('ing')&&DICT[w.slice(0,-3)+'e'])return collapse(DICT[w.slice(0,-3)+'e']+'IZ');
+ if(w.endsWith('ed')&&DICT[w.slice(0,-2)])return DICT[w.slice(0,-2)]+'D';
+ if(w.endsWith('s')&&DICT[w.slice(0,-1)])return DICT[w.slice(0,-1)]+'X';
+ w=w.replace(/([aeiou])e$/,'$1');
+ const rules=[[/tion/g,'YAN'],[/sion/g,'JAN'],[/ture/g,'CAR'],[/ough/g,'O'],[/augh/g,'O'],[/eigh/g,'EI'],[/igh/g,'AI'],[/tch/g,'C'],[/dge/g,'J'],[/ph/g,'F'],[/sh/g,'Y'],[/ch/g,'C'],[/ng/g,'Z'],[/ck/g,'K'],[/qu/g,'KOA'],[/wh/g,'OA'],[/wr/g,'R'],[/kn/g,'N'],[/gn/g,'N'],[/eau/g,'OU'],[/ai|ay/g,'EI'],[/ei|ey/g,'EI'],[/ea|ee/g,'I'],[/oo/g,'U'],[/ou|ow/g,'AU'],[/oa/g,'OU'],[/oi|oy/g,'OI'],[/au|aw/g,'O'],[/eu|ew/g,'IU'],[/ie/g,'I'],[/ue|ui/g,'U'],[/er|ir|ur/g,'AR'],[/or/g,'OR'],[/ar/g,'AR']];
+ // th: voiced W between vowels or in common function words, else V; T itself always stays T
+ w=w.replace(/th/g,(m,o,s)=>(o>0&&/[aeiou]/.test(s[o-1])&&/[aeiou]/.test(s[o+2]||''))?'W':'V');
+ for(const [re,r] of rules)w=w.replace(re,r);
+ let out='';
+ for(let i=0;i<w.length;i++){const c=w[i],n=w[i+1]||'';
+  if('ABCDEFGHIJKLMNOPQRSTUVWXYZ'.includes(c)){out+=c;continue}
+  if(c=='c')out+=/[eiy]/.test(n)?'S':'K';
+  else if(c=='g')out+=/[eiy]/.test(n)?'J':'G';
+  else if(c=='x')out+='KS';else if(c=='v')out+='Q';else if(c=='z')out+='X';
+  else if(c=='w')out+='OA';else if(c=='q')out+='K';else if(c=='j')out+='J';
+  else if(c=='y')out+=(i==0&&/[aeiou]/.test(n))?'IE':(i==w.length-1?'I':'AI');
+  else if(c=='a')out+='EA';else if(c=='e')out+='E';else if(c=='i')out+='I';
+  else if(c=='o')out+='O';else if(c=='u')out+='A';
+  else out+=c.toUpperCase();}
+ return collapse(out);
+}
+function sylToEn(word){
+ let w=word.toUpperCase();
+ if(REV[w])return REV[w];
+ const dig={EA:'a',AI:'i',EI:'a',OI:'oy',AU:'ow',OU:'o',IA:'ear',IE:'y',IO:'yo',IU:'u',OA:'w',UA:'ure'};
+ const one={Q:'v',X:'z',V:'th',W:'th',Y:'sh',Z:'ng',C:'ch',J:'j'};
+ let out='';
+ for(let i=0;i<w.length;){const d=w.slice(i,i+2);
+  if(dig[d]){out+=dig[d];i+=2;continue}
+  const c=w[i];out+=one[c]||c.toLowerCase();i++;}
+ return out;
+}
+convert();
+</script>
+</body></html>
