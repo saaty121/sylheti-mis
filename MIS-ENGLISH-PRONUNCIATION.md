@@ -122,3 +122,8 @@ Three American English words for each MIS letter, with American IPA and the Sylh
 ## Final rule: no separate combined vowels
 
 There are **no separate combined vowels** in Sylheti English. If a pronunciation has a combined vowel sound, use suitable basic vowels to bring that pronunciation, as it is heard — similar to the combined sound, but **not exactly fixed combined rules**. The spelling is made from the basic sounds, pronunciation as heard.
+
+
+## Principle: nearest sounds to British pronunciation
+
+Sylheti English spelling is by the **nearest sounds to British pronunciation**. Each word is spelt with the Sylheti MIS letters whose sounds are nearest to how the word is pronounced in British English, as heard — not by English spelling, and not by American pronunciation. Sounds lost in British pronunciation are not lost in Sylheti English (R is never dropped), and T is never pronounced as D.
