@@ -44,7 +44,7 @@ It is a close approximation, not exact for some sounds. Reading English this way
 | IE /ie/ | /j/ | /j/ |
 | IO /iɔ/ | /j/ | /j/ |
 | IU /iu/ | /juː/ | /ju/ |
-| OA /ɔɐ/ | /w/ | /w/ |
+| OA /ɔɐ/ (U before /ɪ/, /i/) | /w/ | /w/ |
 | UA /uɐ/ | /ʊə/ | /ʊr/ |
 
 ## Note: letters not read by MIS rules in English use
@@ -93,7 +93,7 @@ Three English words for each MIS letter or letter pair. IPA is given as British 
 | IE | yes /jes/ (BrE), /jɛs/ (AmE) → **IEES**; yellow /ˈjeləʊ/ (BrE), /ˈjɛloʊ/ (AmE) → **IELOU**; year /jɪə/ (BrE), /jɪr/ (AmE) → **IEIAR** |
 | IO | young /jʌŋ/ → **IOAZ**; your /jɔː/ (BrE), /jɔr/ (AmE) → **IOOR**; York /jɔːk/ (BrE), /jɔrk/ (AmE) → **IORK** |
 | IU | use /juːz/ (BrE), /juz/ (AmE) → **IUX**; music /ˈmjuːzɪk/ (BrE), /ˈmjuzɪk/ (AmE) → **MIUXIK**; unit /ˈjuːnɪt/ (BrE), /ˈjunɪt/ (AmE) → **IUNIT** |
-| OA | we /wiː/ (BrE), /wi/ (AmE) → **OAI**; water /ˈwɔːtə/ (BrE), /ˈwɔtər/ (AmE) → **OATAR**; watch /wɒtʃ/ (BrE), /wɑtʃ/ (AmE) → **OAOC** |
+| OA | we /wiː/ (BrE), /wi/ (AmE) → **UI**; water /ˈwɔːtə/ (BrE), /ˈwɔtər/ (AmE) → **OATAR**; watch /wɒtʃ/ (BrE), /wɑtʃ/ (AmE) → **OAOC** |
 | UA | tour /tʊə/ (BrE), /tʊr/ (AmE) → **TUAR**; sure /ʃʊə/ (BrE), /ʃʊr/ (AmE) → **YUAR**; cure /kjʊə/ (BrE), /kjʊr/ (AmE) → **KIUAR** |
 
 
@@ -133,13 +133,13 @@ Three American English words for each MIS letter and combined sound, with Americ
 | EI | game /ɡeɪm/ → **GEIM**; day /deɪ/ → **DEI**; rain /reɪn/ → **REIN** |
 | OI | boy /bɔɪ/ → **BOI**; voice /vɔɪs/ → **QOIS**; oil /ɔɪl/ → **OIL** |
 | AU | house /haʊs/ → **HAUS**; now /naʊ/ → **NAU**; town /taʊn/ → **TAUN** |
-| OU | phone /foʊn/ → **FOUN**; go /ɡoʊ/ → **GOU**; window /ˈwɪndoʊ/ → **OAINDOU** |
+| OU | phone /foʊn/ → **FOUN**; go /ɡoʊ/ → **GOU**; window /ˈwɪndoʊ/ → **UINDOU** |
 | EA | cat /kæt/ → **KEAT**; back /bæk/ → **BEAK**; chair /tʃɛr/ → **CEAR** |
 | IA | near /nɪr/ → **NIAR**; dear /dɪr/ → **DIAR**; here /hɪr/ → **HIAR** |
 | IE | yes /jɛs/ → **IEES**; yellow /ˈjɛloʊ/ → **IELOU**; year /jɪr/ → **IEIAR** |
 | IO | young /jʌŋ/ → **IOAZ**; your /jɔr/ → **IOOR**; York /jɔrk/ → **IORK** |
 | IU | music /ˈmjuzɪk/ → **MIUXIK**; use /juz/ → **IUX**; future /ˈfjutʃər/ → **FIUCAR** |
-| OA | water /ˈwɔtər/ → **OATAR**; window /ˈwɪndoʊ/ → **OAINDOU**; we /wi/ → **OAI** |
+| OA | water /ˈwɔtər/ → **OATAR**; window /ˈwɪndoʊ/ → **UINDOU**; we /wi/ → **UI** |
 | UA | tour /tʊr/ → **TUAR**; sure /ʃʊr/ → **YUAR**; pure /pjʊr/ → **PIUAR** |
 
 
