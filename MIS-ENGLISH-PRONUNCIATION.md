@@ -117,3 +117,8 @@ Three American English words for each MIS letter, with American IPA and the Sylh
 **English (clarified rule):** Follow the British spelling/pronunciation basis, but **R is never dropped**. Sylheti spelling is written exactly as the pronunciation is heard: *water* = **OATAR** (not OAOTAR).
 
 **বাংলা (স্পষ্টীকৃত নিয়ম):** ব্রিটিশ বানান/উচ্চারণের ভিত্তি অনুসরণ করতে হবে, কিন্তু **R কখনো বাদ যাবে না**। সিলেটি বানান ঠিক যেভাবে উচ্চারণ শোনা যায় সেভাবেই লেখা হবে: *water* = **OATAR** (OAOTAR নয়)।
+
+
+## Final rule: no separate combined vowels
+
+There are **no separate combined vowels** in Sylheti English. If a pronunciation has a combined vowel sound, use suitable basic vowels to bring that pronunciation, as it is heard — similar to the combined sound, but **not exactly fixed combined rules**. The spelling is made from the basic sounds, pronunciation as heard.
