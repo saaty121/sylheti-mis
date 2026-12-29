@@ -34,18 +34,6 @@ It is a close approximation, not exact for some sounds. Reading English this way
 | X /x/ | /z/ | /z/ |
 | Y /ʃ/ | /ʃ/ | /ʃ/ |
 | Z /ŋ/ | /ŋ/ | /ŋ/ |
-| AI /ɐi/ | /aɪ/ | /aɪ/ |
-| EI /ei/ | /eɪ/ | /eɪ/ |
-| OI /ɔi/ | /ɔɪ/ | /ɔɪ/ |
-| AU /ɐu/ | /aʊ/ | /aʊ/ |
-| OU /ɔu/ | /əʊ/ | /oʊ/ |
-| EA /eɐ/ | /æ/, /eə/ | /æ/, /ɛr/ |
-| IA /iɐ/ | /ɪə/ | /ɪr/ |
-| IE /ie/ | /j/ | /j/ |
-| IO /iɔ/ | /j/ | /j/ |
-| IU /iu/ | /juː/ | /ju/ |
-| OA /ɔɐ/ (U before /ɪ/, /i/) | /w/ | /w/ |
-| UA /uɐ/ | /ʊə/ | /ʊr/ |
 
 ## Note: letters not read by MIS rules in English use
 
@@ -53,7 +41,7 @@ Some letters are **not read by their Sylheti MIS rules** when they are used for 
 
 ## Examples
 
-Three English words for each MIS letter or letter pair. IPA is given as British (BrE) and American (AmE) where they differ; otherwise it applies to both. The Sylheti MIS spelling follows the mapping above (æ = EA, v = Q, z = X, θ = V, ð = W, ŋ = Z, ʃ = Y).
+Three English words for each MIS letter. Spellings are written as the pronunciation is heard, from the basic sounds. IPA is given as British (BrE) and American (AmE) where they differ; otherwise it applies to both. The Sylheti MIS spelling follows the mapping above (v = Q, z = X, θ = V, ð = W, ŋ = Z, ʃ = Y), written as heard. /w/ before /ɪ, i/ is written U: window = UINDOU, we = UI.
 
 | Sylheti MIS | Examples: English word, IPA → Sylheti MIS spelling |
 |---|---|
@@ -83,23 +71,11 @@ Three English words for each MIS letter or letter pair. IPA is given as British 
 | X | zoo /zuː/ (BrE), /zu/ (AmE) → **XU**; nose /nəʊz/ (BrE), /noʊz/ (AmE) → **NOUX**; cheese /tʃiːz/ (BrE), /tʃiz/ (AmE) → **CIX** |
 | Y | fish /fɪʃ/ → **FIY**; shop /ʃɒp/ (BrE), /ʃɑp/ (AmE) → **YOP**; sugar /ˈʃʊɡə/ (BrE), /ˈʃʊɡər/ (AmE) → **YUGAR** |
 | Z | king /kɪŋ/ → **KIZ**; sing /sɪŋ/ → **SIZ**; think /θɪŋk/ → **VIZK** |
-| AI | my /maɪ/ → **MAI**; time /taɪm/ → **TAIM**; fly /flaɪ/ → **FLAI** |
-| EI | day /deɪ/ → **DEI**; name /neɪm/ → **NEIM**; cake /keɪk/ → **KEIK** |
-| OI | boy /bɔɪ/ → **BOI**; joy /dʒɔɪ/ → **JOI**; coin /kɔɪn/ → **KOIN** |
-| AU | now /naʊ/ → **NAU**; house /haʊs/ → **HAUS**; about /əˈbaʊt/ → **ABAUT** |
-| OU | go /ɡəʊ/ (BrE), /ɡoʊ/ (AmE) → **GOU**; home /həʊm/ (BrE), /hoʊm/ (AmE) → **HOUM**; nose /nəʊz/ (BrE), /noʊz/ (AmE) → **NOUX** |
-| EA | cat /kæt/ → **KEAT**; chair /tʃeə/ (BrE), /tʃɛr/ (AmE) → **CEAR**; hair /heə/ (BrE), /hɛr/ (AmE) → **HEAR** |
-| IA | near /nɪə/ (BrE), /nɪr/ (AmE) → **NIAR**; fear /fɪə/ (BrE), /fɪr/ (AmE) → **FIAR**; idea /aɪˈdɪə/ (BrE), /aɪˈdɪr/ (AmE) → **AIDIAR** |
-| IE | yes /jes/ (BrE), /jɛs/ (AmE) → **IEES**; yellow /ˈjeləʊ/ (BrE), /ˈjɛloʊ/ (AmE) → **IELOU**; year /jɪə/ (BrE), /jɪr/ (AmE) → **IEIAR** |
-| IO | young /jʌŋ/ → **IOAZ**; your /jɔː/ (BrE), /jɔr/ (AmE) → **IOOR**; York /jɔːk/ (BrE), /jɔrk/ (AmE) → **IORK** |
-| IU | use /juːz/ (BrE), /juz/ (AmE) → **IUX**; music /ˈmjuːzɪk/ (BrE), /ˈmjuzɪk/ (AmE) → **MIUXIK**; unit /ˈjuːnɪt/ (BrE), /ˈjunɪt/ (AmE) → **IUNIT** |
-| OA | we /wiː/ (BrE), /wi/ (AmE) → **UI**; water /ˈwɔːtə/ (BrE), /ˈwɔtər/ (AmE) → **OATAR**; watch /wɒtʃ/ (BrE), /wɑtʃ/ (AmE) → **OAOC** |
-| UA | tour /tʊə/ (BrE), /tʊr/ (AmE) → **TUAR**; sure /ʃʊə/ (BrE), /ʃʊr/ (AmE) → **YUAR**; cure /kjʊə/ (BrE), /kjʊr/ (AmE) → **KIUAR** |
 
 
 ## American English examples
 
-Three American English words for each MIS letter and combined sound, with American IPA and the Sylheti MIS spelling. The spelling follows the same mapping (æ = EA, v = Q, z = X, θ = V, ð = W, ŋ = Z, ʃ = Y), and American /r/ is written R.
+Three American English words for each MIS letter, with American IPA and the Sylheti MIS spelling, written as heard from the basic sounds (v = Q, z = X, θ = V, ð = W, ŋ = Z, ʃ = Y), and American /r/ is written R. /w/ before /ɪ, i/ is written U: window = UINDOU, we = UI.
 
 | Sylheti MIS | American English examples: word, American IPA → Sylheti MIS spelling |
 |---|---|
@@ -129,18 +105,6 @@ Three American English words for each MIS letter and combined sound, with Americ
 | X | zoo /zu/ → **XU**; music /ˈmjuzɪk/ → **MIUXIK**; easy /ˈizi/ → **IXI** |
 | Y | she /ʃi/ → **YI**; fish /fɪʃ/ → **FIY**; nation /ˈneɪʃən/ → **NEIYAN** |
 | Z | morning /ˈmɔrnɪŋ/ → **MORNIZ**; sing /sɪŋ/ → **SIZ**; English /ˈɪŋɡlɪʃ/ → **IZGLIY** |
-| AI | light /laɪt/ → **LAIT**; my /maɪ/ → **MAI**; drive /draɪv/ → **DRAIQ** |
-| EI | game /ɡeɪm/ → **GEIM**; day /deɪ/ → **DEI**; rain /reɪn/ → **REIN** |
-| OI | boy /bɔɪ/ → **BOI**; voice /vɔɪs/ → **QOIS**; oil /ɔɪl/ → **OIL** |
-| AU | house /haʊs/ → **HAUS**; now /naʊ/ → **NAU**; town /taʊn/ → **TAUN** |
-| OU | phone /foʊn/ → **FOUN**; go /ɡoʊ/ → **GOU**; window /ˈwɪndoʊ/ → **UINDOU** |
-| EA | cat /kæt/ → **KEAT**; back /bæk/ → **BEAK**; chair /tʃɛr/ → **CEAR** |
-| IA | near /nɪr/ → **NIAR**; dear /dɪr/ → **DIAR**; here /hɪr/ → **HIAR** |
-| IE | yes /jɛs/ → **IEES**; yellow /ˈjɛloʊ/ → **IELOU**; year /jɪr/ → **IEIAR** |
-| IO | young /jʌŋ/ → **IOAZ**; your /jɔr/ → **IOOR**; York /jɔrk/ → **IORK** |
-| IU | music /ˈmjuzɪk/ → **MIUXIK**; use /juz/ → **IUX**; future /ˈfjutʃər/ → **FIUCAR** |
-| OA | water /ˈwɔtər/ → **OATAR**; window /ˈwɪndoʊ/ → **UINDOU**; we /wi/ → **UI** |
-| UA | tour /tʊr/ → **TUAR**; sure /ʃʊr/ → **YUAR**; pure /pjʊr/ → **PIUAR** |
 
 
 ## Rule: T and R / নিয়ম: T এবং R
