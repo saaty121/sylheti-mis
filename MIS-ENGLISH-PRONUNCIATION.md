@@ -2,7 +2,7 @@
 
 This page maps British and American English sounds to the closest Sylheti MIS (Modern International Sylheti) letters and sounds.
 
-It is a close approximation, not exact for some sounds. Reading English this way gives a Sylheti-accented pronunciation.
+It is a close approximation, not exact for some sounds. Reading English this way gives a Sylheti-accented pronunciation. Spelling is by the nearest sounds to British pronunciation, as heard: when = **UEN**, water = **UOTAR**; R is never dropped and T is never pronounced as D.
 
 ## Mapping
 
@@ -98,7 +98,7 @@ Three American English words for each MIS letter, with American IPA and the Sylh
 | Q | very /ˈvɛri/ → **QERI**; river /ˈrɪvər/ → **RIQAR**; move /muv/ → **MUQ** |
 | R | run /rʌn/ → **RAN**; car /kɑr/ → **KAR**; teacher /ˈtitʃər/ → **TICAR** |
 | S | city /ˈsɪti/ → **SITI**; house /haʊs/ → **HAUS**; bus /bʌs/ → **BAS** |
-| T | time /taɪm/ → **TAIM**; water /ˈwɔtər/ → **OATAR**; night /naɪt/ → **NAIT** |
+| T | time /taɪm/ → **TAIM**; water /ˈwɔtər/ → **UOTAR**; night /naɪt/ → **NAIT** |
 | U | put /pʊt/ → **PUT**; blue /blu/ → **BLU**; good /ɡʊd/ → **GUD** |
 | V | think /θɪŋk/ → **VIZK**; mouth /maʊθ/ → **MAUV**; health /hɛlθ/ → **HELV** |
 | W | mother /ˈmʌðər/ → **MAWAR**; this /ðɪs/ → **WIS**; brother /ˈbrʌðər/ → **BRAWAR** |
@@ -109,14 +109,14 @@ Three American English words for each MIS letter, with American IPA and the Sylh
 
 ## Rule: T and R / নিয়ম: T এবং R
 
-**English:** In Sylheti English, **T will not be pronounced as D** as in American English (no flapping), and **R will not be lost or silent** as in British English. The writing always follows the British pronunciation/spelling basis, but sounds that are lost in British pronunciation will not be lost in Sylheti English; they will be pronounced and will come through. For example, *water* is **OATAR** (T stays T, not D) and *car* is **KAR** (R is pronounced, not silent).
+**English:** In Sylheti English, **T will not be pronounced as D** as in American English (no flapping), and **R will not be lost or silent** as in British English. The writing always follows the British pronunciation/spelling basis, but sounds that are lost in British pronunciation will not be lost in Sylheti English; they will be pronounced and will come through. For example, *water* is **UOTAR** (T stays T, not D) and *car* is **KAR** (R is pronounced, not silent).
 
-**বাংলা:** সিলেটি ইংরেজিতে **T-কে আমেরিকান ইংরেজির মতো D হিসেবে উচ্চারণ করা হবে না** (কোনো ফ্ল্যাপিং হবে না), এবং **R ব্রিটিশ ইংরেজির মতো হারিয়ে যাবে না বা নীরব থাকবে না**। লেখা সবসময় ব্রিটিশ উচ্চারণ/বানানের ভিত্তি অনুসরণ করবে, কিন্তু ব্রিটিশ উচ্চারণে যেসব ধ্বনি হারিয়ে যায়, সিলেটি ইংরেজিতে সেগুলো হারিয়ে যাবে না; সেগুলো উচ্চারিত হবে এবং প্রকাশ পাবে। যেমন, *water* হলো **OATAR** (T, T-ই থাকবে, D হবে না) এবং *car* হলো **KAR** (R উচ্চারিত হবে, নীরব থাকবে না)।
+**বাংলা:** সিলেটি ইংরেজিতে **T-কে আমেরিকান ইংরেজির মতো D হিসেবে উচ্চারণ করা হবে না** (কোনো ফ্ল্যাপিং হবে না), এবং **R ব্রিটিশ ইংরেজির মতো হারিয়ে যাবে না বা নীরব থাকবে না**। লেখা সবসময় ব্রিটিশ উচ্চারণ/বানানের ভিত্তি অনুসরণ করবে, কিন্তু ব্রিটিশ উচ্চারণে যেসব ধ্বনি হারিয়ে যায়, সিলেটি ইংরেজিতে সেগুলো হারিয়ে যাবে না; সেগুলো উচ্চারিত হবে এবং প্রকাশ পাবে। যেমন, *water* হলো **UOTAR** (T, T-ই থাকবে, D হবে না) এবং *car* হলো **KAR** (R উচ্চারিত হবে, নীরব থাকবে না)।
 
 
-**English (clarified rule):** Follow the British spelling/pronunciation basis, but **R is never dropped**. Sylheti spelling is written exactly as the pronunciation is heard: *water* = **OATAR** (not OAOTAR).
+**English (clarified rule):** Follow the British spelling/pronunciation basis, but **R is never dropped**. Sylheti spelling is written exactly as the pronunciation is heard: *water* = **UOTAR** (not OAOTAR).
 
-**বাংলা (স্পষ্টীকৃত নিয়ম):** ব্রিটিশ বানান/উচ্চারণের ভিত্তি অনুসরণ করতে হবে, কিন্তু **R কখনো বাদ যাবে না**। সিলেটি বানান ঠিক যেভাবে উচ্চারণ শোনা যায় সেভাবেই লেখা হবে: *water* = **OATAR** (OAOTAR নয়)।
+**বাংলা (স্পষ্টীকৃত নিয়ম):** ব্রিটিশ বানান/উচ্চারণের ভিত্তি অনুসরণ করতে হবে, কিন্তু **R কখনো বাদ যাবে না**। সিলেটি বানান ঠিক যেভাবে উচ্চারণ শোনা যায় সেভাবেই লেখা হবে: *water* = **UOTAR** (OAOTAR নয়)।
 
 
 ## Final rule: no separate combined vowels
