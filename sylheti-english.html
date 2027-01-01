@@ -117,13 +117,18 @@ function sylToIpa(syl){
 }
 function wordIpa(enWord){
   const w=enWord.toLowerCase().replace(/'s$/,'');
-  if(IPA_DICT[w]) return '/'+restoreR(w,IPA_DICT[w])+'/';
-  return '/'+sylToIpa(enToSyl(w))+'/';
+  if(IPA_DICT[w]) return restoreR(w,IPA_DICT[w]);
+  return sylToIpa(enToSyl(w));
 }
 function updateIpa(){
   const t=document.getElementById('inp').value;
   const enText=dir==1?t:toStandardEnglish(t);
-  document.getElementById('ipa').textContent=enText.replace(/[A-Za-z]+(?:'[A-Za-z]+)?/g,w=>wordIpa(w));
+  const ipaText=enText.replace(/[A-Za-z]+(?:'[A-Za-z]+)?/g,w=>wordIpa(w));
+  document.getElementById('ipa').textContent=ipaText.replace(/[^.!?\n]+[.!?]?/g,chunk=>{
+    const m=chunk.match(/^(\s*)(.*?)([.!?]?)(\s*)$/s);
+    if(!m||!m[2].trim()) return chunk;
+    return m[1]+'/'+m[2].trim()+'/'+m[3]+m[4];
+  });
 }
 
 convert();
